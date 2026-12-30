@@ -3,6 +3,7 @@
 .post {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  border-bottom: $line; // 목차 옆 세로선이 여기서 닫힌다
   @include tablet { grid-template-columns: minmax(0, 1fr); }
 
   > header {
