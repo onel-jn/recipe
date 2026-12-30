@@ -79,7 +79,7 @@ export const RECIPES: Recipe[] = [
     intro: "육수를 나눠 넣으며 저어 쌀의 전분을 끌어내고, 버터와 치즈로 마무리합니다. 제철 버섯으로 바꿔도 좋습니다.",
     spec: [["조리법", "볶은 뒤 육수 나눠 넣기"], ["쌀 불리기", "1시간"]],
     ingredients: [["리조또용 볶음쌀", "150g"], ["양송이버섯", "50g"], ["새송이버섯", "50g"], ["양파", "다져서 3큰술"], ["마늘", "다져서 1/4큰술"], ["버터", "1큰술"], ["그라나파다노치즈", "곱게 갈아 30g"], ["올리브유", "2큰술"], ["야채육수", "300ml"], ["화이트와인", "50ml"], ["소금", "약간"], ["후추", "약간"]],
-    steps: ["쌀을 1시간쯤 불린 뒤 팬에 양파와 함께 볶습니다.", "화이트와인과 물을 넣어 가며 쌀을 70%쯤 익힙니다.", "다른 팬에 올리브유 2큰술을 두르고, 먹기 좋게 썬 버섯을 양파, 마늘과 함께 중불로 볶습니다.", "야채육수를 부어 중불로 끓이다가 쌀을 넣습니다. 육수는 한 번에 다 넣지 말고 나눠 넣으며 젓습니다.", "쌀이 촉촉해지면 불을 끄고 소금과 후추로 간한 뒤 버터와 치즈를 섞습니다.", "접시에 담아 구운 버섯을 올리고 허브로 장식합니다."]
+    steps: [["양파와 마늘을 다지고 버섯을 먹기 좋게 썹니다.", "images/steps/mushroom-risotto-1.jpg"], "쌀을 1시간쯤 불린 뒤 팬에 양파와 함께 볶습니다.", ["화이트와인과 물을 넣어 가며 쌀을 70%쯤 익힙니다.", "images/steps/mushroom-risotto-2.jpg"], ["다른 팬에 올리브유 2큰술을 두르고 버섯을 양파, 마늘과 함께 중불로 볶습니다.", "images/steps/mushroom-risotto-3.jpg"], "야채육수를 부어 중불로 끓이다가 쌀을 넣습니다. 육수는 한 번에 다 넣지 말고 나눠 넣으며 젓습니다.", "쌀이 촉촉해지면 불을 끄고 소금과 후추로 간한 뒤 버터와 치즈를 섞습니다.", ["접시에 담아 구운 버섯을 올리고 허브로 장식합니다.", "images/steps/mushroom-risotto-4.jpg"]]
   },
   {
     id: "striploin-steak", name: "발사믹 양파 채끝 스테이크", full: "스카모르짜 치즈와 발사믹 양파를 곁들인 채끝 스테이크", cuisine: "western", kind: "육류 메인", image: "", post: "steak-science",
@@ -196,6 +196,8 @@ export const INGREDIENT_IMAGES: Record<string, string> = {
   "비엔나소세지": "images/ingredients/vienna-sausage.jpg",
   "파프리카": "images/ingredients/paprika.jpg",
   "버섯": "images/ingredients/mushroom.jpg",
+  "양송이버섯": "images/ingredients/button-mushroom.jpg",
+  "리조또용 볶음쌀": "images/ingredients/risotto-rice.jpg",
   "식용유": "images/ingredients/olive-oil.jpg",
 };
 
