@@ -3,8 +3,8 @@ import { Crumb, PillLink } from "../components/Common";
 import { Grid } from "../components/Grid";
 import { Arrow } from "../components/Icons";
 import { Slot } from "../components/Slot";
-import { INGREDIENT_IMAGES, RECIPES } from "../data/recipes";
-import { CUISINES, findPost } from "../lib/catalog";
+import { INGREDIENT_IMAGES } from "../data/recipes";
+import { CUISINES, RECIPES, findPost, photoFirst } from "../lib/catalog";
 import { dayNumber, today } from "../lib/daily";
 import type { Recipe, Step } from "../types";
 
@@ -23,12 +23,12 @@ const Steps = ({ steps }: { steps: Step[] }) => (
   </ol>
 );
 
-/** 같은 종류를 먼저, 날마다 순서를 바꿔 네 개 */
+/** 사진이 있는 메뉴, 같은 종류 순으로 네 개. 날마다 순서가 바뀐다 */
 function othersOf(recipe: Recipe) {
   const same = RECIPES.filter((r) => r !== recipe && r.cuisine === recipe.cuisine);
   const rest = RECIPES.filter((r) => r.cuisine !== recipe.cuisine);
   const from = same.length ? dayNumber(today) % same.length : 0;
-  return [...same.slice(from), ...same.slice(0, from), ...rest].slice(0, 4);
+  return photoFirst([...same.slice(from), ...same.slice(0, from), ...rest]).slice(0, 4);
 }
 
 export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch: (q: string) => void }) {

@@ -4,7 +4,7 @@ import { Grid } from "../components/Grid";
 import { PostBlock } from "../components/PostBlock";
 import { Slot } from "../components/Slot";
 import { POSTS } from "../data/posts";
-import { findRecipe } from "../lib/catalog";
+import { findRecipe, photoFirst } from "../lib/catalog";
 import type { Post } from "../types";
 
 const jump = (id: string) => {
@@ -16,7 +16,7 @@ export function PostDetail({ post }: { post: Post }) {
   const at = POSTS.indexOf(post);
   const prev = POSTS[at - 1];
   const next = POSTS[at + 1];
-  const recipes = post.recipes.map(findRecipe).filter((r) => r !== undefined);
+  const recipes = photoFirst(post.recipes.map(findRecipe).filter((r) => r !== undefined));
   return (
     <>
       <article className="post">

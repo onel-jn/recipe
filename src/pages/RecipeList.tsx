@@ -1,7 +1,6 @@
 import { RecipeCard } from "../components/Cards";
 import { Grid } from "../components/Grid";
-import { RECIPES } from "../data/recipes";
-import { CUISINES, cuisineKeys, inCuisine } from "../lib/catalog";
+import { CUISINES, RECIPES, cuisineKeys, inCuisine } from "../lib/catalog";
 import type { Cuisine } from "../types";
 
 export function RecipeList({ cuisine }: { cuisine?: Cuisine }) {

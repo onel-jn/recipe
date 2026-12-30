@@ -1,7 +1,7 @@
 import { POSTS } from "../data/posts";
-import { RECIPES, SAME_WORDS } from "../data/recipes";
+import { SAME_WORDS } from "../data/recipes";
 import type { Block, Post, Recipe } from "../types";
-import { CUISINES } from "./catalog";
+import { CUISINES, RECIPES } from "./catalog";
 
 /* 한글을 자모로 풀어 초성 검색과 쓰는 중인 글자를 처리한다 */
 const CHO = [..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"];

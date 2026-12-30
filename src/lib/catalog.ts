@@ -1,6 +1,10 @@
 import { POSTS } from "../data/posts";
-import { RECIPES } from "../data/recipes";
-import type { Cuisine } from "../types";
+import { RECIPES as ALL } from "../data/recipes";
+import type { Cuisine, Recipe } from "../types";
+
+/** 사진이 있는 메뉴를 앞에 세운다. 같은 조건끼리는 원래 순서를 지킨다 */
+export const photoFirst = (list: Recipe[]) => [...list.filter((r) => r.image), ...list.filter((r) => !r.image)];
+export const RECIPES = photoFirst(ALL);
 
 export const CUISINES: Record<Cuisine, string> = { korean: "한식", chinese: "중식", western: "양식", japanese: "일식" };
 export const cuisineKeys = Object.keys(CUISINES) as Cuisine[];

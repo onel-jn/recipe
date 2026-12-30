@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { RECIPES } from "../data/recipes";
 import { SEASONS } from "../data/seasons";
+import { RECIPES } from "../lib/catalog";
 import { today } from "../lib/daily";
 import type { Season } from "../types";
 import { Arrow, Icon } from "./Icons";
