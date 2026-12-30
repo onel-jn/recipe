@@ -29,14 +29,17 @@
   }
 }
 
+// 제목은 한 줄, 소개는 두 줄로 맞춰 모든 칸의 높이를 같게 한다
 .posts {
   .slot { aspect-ratio: 4 / 3; }
-  h3 { margin: 4px 0 8px; }
-  .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  // 휴대폰에서는 두 칸씩, 제목만
+  .caption > div { min-width: 0; flex: 1; }
+  h3 { margin: 4px 0 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2lh; }
   @include mobile {
-    h3 { margin-bottom: 0; }
-    .clamp { display: none; }
+    .caption { padding: 14px 14px 18px; }
+    h3 { margin: 2px 0 6px; font-size: 16px; }
+    p { font-size: 14px; }
+    .clamp { line-height: 1.55; }
   }
 }
 
