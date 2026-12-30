@@ -45,10 +45,13 @@ const hasNumber = (amount: string) => scaleAmount(amount, 2) !== amount;
 /** 숫자로 적은 재료가 세 가지는 있어야 조절하는 뜻이 있다 */
 export const canScale = (r: Recipe) => r.ingredients.filter(([, amount]) => hasNumber(amount)).length >= 3;
 
+/** 1~6인분. 김치나 피클처럼 많이 만들어 두는 메뉴는 2인분씩 늘려 기준 인분까지 고른다 */
+const servingCounts = (base: number) => (base <= 6 ? [1, 2, 3, 4, 5, 6] : [...new Set([2, 4, 6, 8, 10, base])].sort((a, b) => a - b));
+
 /** 고를 수 있는 분량. 기준 인분을 적은 레시피는 인분으로, 아니면 배수로 보여 준다 */
 export const servingOptions = (r: Recipe): { by: number; label: string }[] =>
   r.servings
-    ? [1, 2, 3, 4, 5, 6].map((n) => ({ by: n / r.servings!, label: `${n}인분` }))
+    ? servingCounts(r.servings).map((n) => ({ by: n / r.servings!, label: `${n}인분` }))
     : [
         { by: 0.5, label: "절반" },
         { by: 1, label: "기준 분량" },
