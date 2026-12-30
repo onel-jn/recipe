@@ -1,9 +1,8 @@
+import { BlogFeature } from "../components/BlogFeature";
 import { RecipeCard } from "../components/Cards";
 import { PillLink, TitleCell } from "../components/Common";
 import { Grid } from "../components/Grid";
-import { Arrow } from "../components/Icons";
 import { Slot } from "../components/Slot";
-import { POSTS } from "../data/posts";
 import { CUISINES, cuisineKeys, inCuisine } from "../lib/catalog";
 import { WEEK, menuOf, picksOf, today } from "../lib/daily";
 
@@ -35,18 +34,7 @@ export function Home() {
         </section>
       ))}
 
-      <section className="blog-dark">
-        <TitleCell title="블로그" to="blog" />
-        <div>
-          {POSTS.map((p) => (
-            <a key={p.id} href={`#${p.id}`}>
-              <small>{p.category}</small>
-              <h3>{p.title}</h3>
-              <Arrow />
-            </a>
-          ))}
-        </div>
-      </section>
+      <BlogFeature />
     </>
   );
 }
