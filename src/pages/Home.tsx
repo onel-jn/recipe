@@ -29,7 +29,7 @@ export function Home() {
       {cuisineKeys.filter((c) => inCuisine(c).length > 0).map((c) => (
         <section className="shelf" key={c}>
           <Grid className="by-cuisine">
-            {[<TitleCell key={c} title={CUISINES[c]} to={c} />, ...picksOf(c, today, 11).map((r) => <RecipeCard key={r.id} recipe={r} />)]}
+            {[<TitleCell key={c} title={CUISINES[c]} to={c} />, ...picksOf(c, today, 7).map((r) => <RecipeCard key={r.id} recipe={r} />)]}
           </Grid>
         </section>
       ))}

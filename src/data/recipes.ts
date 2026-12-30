@@ -19,6 +19,17 @@ import type { Recipe } from "../types";
 // ─────────────────────────────────────────────────────────────
 export const RECIPES: Recipe[] = [
   {
+    id: "soy-shrimp", name: "간장새우", cuisine: "korean", kind: "절임, 반찬", image: "images/soy-shrimp.jpg", post: "jang",
+    aliases: ["간장새우장", "새우장"],
+    intro: "레몬과 과일, 매운 고추를 넣고 끓인 간장에 생새우를 재워 먹습니다. 짭짤하고 달큰한 끝에 레몬 향과 매콤함이 남아요.",
+    tip: "끓인 간장은 완전히 식힌 뒤에 부으세요. 뜨거우면 새우가 익고 살이 단단해집니다.",
+    spec: [["조리법", "끓인 간장에 재우기"], ["보관", "냉장"]],
+    ingredients: [["새우", "생으로 먹을 수 있는 것", "새우"], ["레몬", "얇게 썬 것", "새우"], ["양파", "큼직하게 썬 것", "새우"], ["간장", "", "간장물"], ["레몬", "얇게 썬 것", "간장물"], ["사과 또는 배", "큼직한 토막", "간장물"], ["청양고추", "통째로", "간장물"], ["페페론치노", "넉넉히", "간장물"], ["통후추", "약간", "간장물"], ["청양고추", "어슷하게 썬 것", "마무리"]],
+    steps: [["새우는 꼬리만 남기고 껍질을 벗깁니다. 등 쪽 내장을 빼고 씻어 물기를 닦습니다.", "images/steps/soy-shrimp-1.jpg"], ["냄비에 간장과 레몬, 과일, 청양고추, 페페론치노, 통후추를 넣고 끓입니다.", "images/steps/soy-shrimp-2.jpg"], "불을 끄고 완전히 식힌 뒤 체에 걸러 건더기를 건집니다.", ["소독한 통에 새우와 레몬을 켜켜이 담습니다.", "images/steps/soy-shrimp-3.jpg"], ["식힌 간장을 새우가 잠기게 붓고, 썬 양파를 넣습니다.", "images/steps/soy-shrimp-4.jpg"], ["뚜껑을 덮어 냉장고에서 맛이 배도록 재웁니다.", "images/steps/soy-shrimp-5.jpg"], ["그릇에 새우와 양파를 담고 간장을 자작하게 부은 뒤, 청양고추를 썰어 올립니다.", "images/steps/soy-shrimp-6.jpg"]],
+    tips: [["새우", "익히지 않고 먹으니 횟감이나 생식용으로 파는 신선한 새우를 쓰세요."], ["보관", "반드시 냉장하고 2~3일 안에 드세요. 냄새나 색이 이상하면 먹지 말고 버립니다."], ["주의", "날새우라 임신 중이거나 면역력이 약한 분, 어린아이에게는 권하지 않습니다."]]
+  },
+
+  {
     id: "jeonbokcho", name: "전복초", cuisine: "korean", kind: "조림", image: "images/jeonbokcho.jpg", post: "korean-plating",
     aliases: ["전복조림", "전복 간장조림"],
     intro: "홍합초를 전복으로 응용한 조림입니다. 칼집을 촘촘히 낸 전복이 꽃처럼 벌어지고, 사이사이에 달큰한 간장이 배어요.",
@@ -429,6 +440,7 @@ export const INGREDIENT_IMAGES: Record<string, string> = {
   "오일": "images/ingredients/olive-oil.jpg",
   "소금": "images/ingredients/salt.jpg",
   "후추": "images/ingredients/black-pepper.jpg",
+  "통후추": "images/ingredients/black-pepper.jpg",
   "버터": "images/ingredients/butter.jpg",
   "양파": "images/ingredients/onion.jpg",
   "마늘": "images/ingredients/garlic.jpg",
@@ -460,6 +472,7 @@ export const INGREDIENT_IMAGES: Record<string, string> = {
   "식용유": "images/ingredients/olive-oil.jpg",
   "닭": "images/ingredients/chicken.jpg",
   "전복": "images/ingredients/abalone.jpg",
+  "새우": "images/ingredients/shrimp.jpg",
   "베이컨": "images/ingredients/bacon.jpg",
   "페투치네면": "images/ingredients/fettuccine.jpg",
   "치킨스톡": "images/ingredients/chicken-stock.jpg",

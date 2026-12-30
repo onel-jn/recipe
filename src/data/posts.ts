@@ -201,10 +201,10 @@ export const POSTS: Post[] = [
   },
 
   {
-    id: "jang", category: "한식", image: "",
+    id: "jang", category: "한식", image: "images/soy-shrimp.jpg",
     title: "간장, 된장, 고추장, 청국장은 어떻게 다를까",
     intro: "간장과 된장이 한 항아리에서 나온다는 사실, 알고 계셨나요? 매일 쓰지만 잘 몰랐던 우리 장을 정리했습니다.",
-    recipes: ["jangguk-juk", "braised-tofu", "jjimdak"],
+    recipes: ["soy-shrimp", "jangguk-juk", "braised-tofu", "jjimdak"],
     sections: [
       ["한 항아리에서 두 가지가 나온다",
         "콩을 삶아 메주를 띄우고 소금물에 담가 익힙니다. 시간이 지나 액체를 떠내면 간장, 남은 건더기를 따로 익히면 된장이 돼요. 버리는 것 없이 두 가지를 한꺼번에 얻는 방법입니다.",
