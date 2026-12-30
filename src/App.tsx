@@ -69,7 +69,7 @@ export function App() {
 
   const pageName = recipe?.name ?? post?.title ?? (isCuisine(route) ? CUISINES[route] : { recipes: "레시피", blog: "블로그" }[route]);
   useEffect(() => {
-    document.title = pageName ? `${pageName} | Recipe` : "Recipe";
+    document.title = pageName ? `${pageName} | Recipe` : "Recipe | 집밥 레시피와 제철 요리 노트";
   }, [pageName]);
 
   const search = (value: string) => {
