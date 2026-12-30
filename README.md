@@ -11,7 +11,7 @@
   id: "doenjang-jjigae",          // 주소에 쓰는 영문 이름, 겹치면 안 됨
   name: "된장찌개",
   cuisine: "korean",              // korean, chinese, western, japanese
-  image: "images/doenjang.jpg",   // 비우면 메뉴 이름이 대신 보임
+  image: "images/doenjang.jpg",   // 비우면 회색 이미지 자리가 보임
   intro: "한 줄 소개",
   servings: "2인분", time: "25분", level: "쉬움", tool: "뚝배기",
   ingredients: [["된장", "2큰술"], ["두부", "1/2모"]],
@@ -19,7 +19,7 @@
 }
 ```
 
-추천, 달력, 종류별 목록, 검색에는 자동으로 들어갑니다. 지금 있는 16개는 샘플이니 지우고 바꿔도 됩니다.
+추천, 달력, 종류별 목록, 검색에는 자동으로 들어갑니다. 지금 있는 32개는 샘플이니 지우고 바꿔도 됩니다.
 
 ## 파일
 
@@ -28,7 +28,6 @@
 | `js/recipes.js` | 메뉴 데이터, 재료 사진, 비슷한 말 |
 | `css/style.css` | 색과 레이아웃. 색은 맨 위 `:root`에서 바꿈 |
 | `js/app.js` | 화면, 검색, 날짜별 추천 |
-| `js/drawings.js` | 사진이 없을 때 보이는 샘플 그림 |
 | `images/` | 사진 |
 
-제목 글꼴은 [Galmuri](https://github.com/quiple/galmuri) (SIL Open Font License)입니다.
+재료 사진은 `js/recipes.js` 맨 아래 `INGREDIENT_IMAGES`에 `"두부": "images/tofu.jpg"`처럼 적습니다.
