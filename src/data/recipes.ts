@@ -19,6 +19,18 @@ import type { Recipe } from "../types";
 // ─────────────────────────────────────────────────────────────
 export const RECIPES: Recipe[] = [
   {
+    id: "bossam", name: "보쌈", cuisine: "korean", kind: "수육", image: "images/bossam.jpg", post: "kimchi",
+    aliases: ["수육", "보쌈소", "보쌈김치", "보쌈무"],
+    intro: "된장과 향신 채소를 넣고 두 번 삶아 잡내를 없앤 돼지고기입니다. 꼬들꼬들하게 절인 무로 만든 보쌈소를 곁들여요.",
+    tip: "첫 번째 삶은 물은 버리세요. 한 번 데쳐 내야 잡내 없이 깔끔합니다.",
+    spec: [["조리법", "데친 뒤 다시 삶기"], ["곁들임", "보쌈소"]],
+    ingredients: [["돼지고기", "덩어리", "고기 삶기"], ["물", "고기가 잠길 만큼", "고기 삶기"], ["된장", "", "고기 삶기"], ["양파", "", "고기 삶기"], ["대파", "", "고기 삶기"], ["마늘", "", "고기 삶기"], ["월계수잎", "", "고기 삶기"], ["통후추", "", "고기 삶기"], ["커피", "조금", "고기 삶기"], ["미림", "또는 소주", "고기 삶기"], ["통깨", "약간", "고기 삶기"], ["무", "", "보쌈소"], ["소금", "1숟갈", "보쌈소"], ["물엿", "2~3숟갈", "보쌈소"], ["고춧가루", "2~3숟갈", "보쌈소"], ["청각", "다진 것", "보쌈소"]],
+    steps: ["돼지고기를 끓는 물에 한 번 데친 뒤, 물은 버리고 고기를 헹굽니다.", ["냄비에 고기와 된장, 양파, 대파, 마늘, 월계수잎, 통후추, 커피, 미림을 넣고 물을 붓습니다.", "images/steps/bossam-1.jpg"], "고기 속까지 완전히 익도록 푹 삶습니다.", "한 김 식혀 먹기 좋게 썰고 통깨를 뿌립니다."],
+    more: { title: "보쌈소 만들기", steps: ["무를 썰어 소금과 물엿에 절입니다.", "무에서 물이 나오면 헹구지 말고 면포에 싸서 꼭 짭니다.", "고춧가루를 넣고 버무려 붉게 물들입니다.", "청각을 다져 넣고 고루 섞습니다."] },
+    tips: [["무 절이기", "물로 헹구면 맛이 빠지고 물러집니다. 짜기만 해야 꼬들꼬들해요."], ["커피", "조금만 넣어도 잡내가 줄고 고기 색이 먹음직스러워집니다."]]
+  },
+
+  {
     id: "soy-shrimp", name: "간장새우", cuisine: "korean", kind: "절임, 반찬", image: "images/soy-shrimp.jpg", post: "jang",
     aliases: ["간장새우장", "새우장"],
     intro: "레몬과 과일, 매운 고추를 넣고 끓인 간장에 생새우를 재워 먹습니다. 짭짤하고 달큰한 끝에 레몬 향과 매콤함이 남아요.",
@@ -473,6 +485,8 @@ export const INGREDIENT_IMAGES: Record<string, string> = {
   "닭": "images/ingredients/chicken.jpg",
   "전복": "images/ingredients/abalone.jpg",
   "문어": "images/ingredients/octopus.jpg",
+  "월계수잎": "images/ingredients/bay-leaf.jpg",
+  "된장": "images/ingredients/doenjang.jpg",
   "참기름": "images/ingredients/sesame-oil.jpg",
   "진간장": "images/ingredients/soy-sauce.jpg",
   "간장": "images/ingredients/soy-sauce.jpg",
