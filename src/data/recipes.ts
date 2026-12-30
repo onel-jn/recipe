@@ -12,12 +12,22 @@ import type { Recipe } from "../types";
 //  spec         [["항목", "내용"]]  이름 아래 표에 보임
 //  post         함께 보여 줄 블로그 글의 id
 //  ingredients  ["재료", "분량", "묶음 이름"]  묶음 이름은 빼도 됨
-//  steps        만드는 순서
+//  steps        만드는 순서. 과정 사진이 있으면 ["문장", "images/steps/사진.jpg"]
 //  tip          한 줄 도움말 (빼도 됨)
 //  tips         순서 아래에 모아 보여 줄 요령 [["주제", "내용"]] (빼도 됨)
 //  more         따로 만드는 소스 등 { title, steps }
 // ─────────────────────────────────────────────────────────────
 export const RECIPES: Recipe[] = [
+  {
+    id: "sausage-stir-fry", name: "소세지 야채볶음", cuisine: "korean", kind: "볶음, 반찬", image: "images/sausage-stir-fry.jpg",
+    aliases: ["소시지 야채볶음", "쏘야", "소야", "비엔나 볶음"],
+    intro: "칼집 낸 비엔나가 문어처럼 벌어지는 새콤달콤한 볶음입니다. 케첩 소스에 채소즙이 어우러져요.",
+    tip: "데친 소세지는 물기를 꼭 닦아 주세요.",
+    spec: [["조리법", "볶기"], ["불 세기", "약불에서 중불로"]],
+    ingredients: [["비엔나소세지", "", "볶음"], ["양파", "", "볶음"], ["파프리카", "", "볶음"], ["버섯", "", "볶음"], ["마늘", "", "볶음"], ["식용유", "올리브유도 가능", "볶음"], ["후추", "", "볶음"], ["진간장", "2큰술", "양념"], ["설탕", "2큰술", "양념"], ["케첩", "4큰술", "양념"], ["식초", "1큰술", "양념"]],
+    steps: [["파프리카, 양파, 버섯, 마늘을 먹기 좋게 썹니다.", "images/steps/sausage-stir-fry-1.jpg"], ["소세지를 끓는 물에 데치거나 체에 받쳐 뜨거운 물을 붓습니다. 물기를 닦고, 문어 모양으로 벌어지게 십자로 칼집을 냅니다.", "images/steps/sausage-stir-fry-2.jpg"], ["팬에 기름을 둘러 달군 뒤 마늘을 노릇하게 굽습니다.", "images/steps/sausage-stir-fry-3.jpg"], ["양파를 넣고 약불에서 볶다가 1~2분 뒤 후추를 뿌립니다.", "images/steps/sausage-stir-fry-4.jpg"], ["양파가 투명해지기 시작하면 소세지를 넣고 중불로 올립니다.", "images/steps/sausage-stir-fry-5.jpg"], ["중간중간 볶으면서 진간장, 설탕, 케첩, 식초를 섞어 양념을 만듭니다.", "images/steps/sausage-stir-fry-6.jpg"], ["칼집이 벌어지면 파프리카를 넣습니다. 반쯤 숨이 죽으면 버섯을 넣고 볶습니다.", "images/steps/sausage-stir-fry-7.jpg"], "채소에서 즙이 나오면 양념을 넣고 골고루 볶아 마무리합니다."]
+  },
+
   {
     id: "clam-stock", name: "조개 스톡", cuisine: "western", kind: "스톡", image: "", post: "stock-basics",
     intro: "조개로 낸 육수입니다. 해산물 요리의 바탕으로 두루 쓰입니다.",
@@ -183,7 +193,11 @@ export const INGREDIENT_IMAGES: Record<string, string> = {
   "마요네즈": "images/ingredients/mayonnaise.jpg",
   "광어": "images/ingredients/halibut.jpg",
   "피스타치오": "images/ingredients/pistachio.jpg",
+  "비엔나소세지": "images/ingredients/vienna-sausage.jpg",
+  "파프리카": "images/ingredients/paprika.jpg",
+  "버섯": "images/ingredients/mushroom.jpg",
+  "식용유": "images/ingredients/olive-oil.jpg",
 };
 
 // 다른 이름으로 검색해도 찾을 수 있게 합니다. 검색어: 레시피에 쓴 이름
-export const SAME_WORDS: Record<string, string> = { "계란": "달걀", "쇠고기": "소고기", "리소토": "리조또", "가리비": "관자", "야채": "채소", "올리브오일": "올리브유", "노른자": "달걀노른자", "파마산": "그라나파다노" };
+export const SAME_WORDS: Record<string, string> = { "계란": "달걀", "쇠고기": "소고기", "리소토": "리조또", "가리비": "관자", "야채": "채소", "올리브오일": "올리브유", "소시지": "소세지", "케찹": "케첩", "노른자": "달걀노른자", "파마산": "그라나파다노" };

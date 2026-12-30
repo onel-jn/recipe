@@ -6,16 +6,20 @@ import { Slot } from "../components/Slot";
 import { INGREDIENT_IMAGES, RECIPES } from "../data/recipes";
 import { CUISINES, findPost } from "../lib/catalog";
 import { dayNumber, today } from "../lib/daily";
-import type { Recipe } from "../types";
+import type { Recipe, Step } from "../types";
 
-const Steps = ({ steps }: { steps: string[] }) => (
+const Steps = ({ steps }: { steps: Step[] }) => (
   <ol>
-    {steps.map((s, i) => (
-      <li key={i}>
-        <span>{i + 1}</span>
-        <p>{s}</p>
-      </li>
-    ))}
+    {steps.map((step, i) => {
+      const [text, image] = typeof step === "string" ? [step] : step;
+      return (
+        <li key={i} className={image ? "with-photo" : undefined}>
+          <span>{i + 1}</span>
+          <p>{text}</p>
+          {image && <Slot name={`${i + 1}번 과정`} src={image} />}
+        </li>
+      );
+    })}
   </ol>
 );
 

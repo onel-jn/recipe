@@ -3,6 +3,9 @@ export type Cuisine = "korean" | "chinese" | "western" | "japanese";
 /** ["재료", "분량", "묶음 이름"] 묶음 이름은 빼도 된다 */
 export type Ingredient = [name: string, amount: string, group?: string];
 
+/** 문장만 쓰거나, ["문장", "사진 경로"]로 과정 사진을 함께 넣는다 */
+export type Step = string | [text: string, image: string];
+
 export interface Recipe {
   id: string;
   name: string;
@@ -16,8 +19,8 @@ export interface Recipe {
   spec?: [label: string, value: string][];
   post?: string;
   ingredients: Ingredient[];
-  steps: string[];
-  more?: { title: string; steps: string[] };
+  steps: Step[];
+  more?: { title: string; steps: Step[] };
   /** 순서 아래에 모아 보여 주는 요령 */
   tips?: [topic: string, text: string][];
 }
