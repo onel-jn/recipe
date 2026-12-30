@@ -30,14 +30,16 @@ dialog {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   > b { padding: 10px; border-bottom: $line; font-size: 14px; font-weight: 500; color: var(--soft); }
-  > a {
+  margin-bottom: -1px; // 마지막 줄 선이 창 테두리와 겹치게
+  > a, > .blank {
     border-right: $line;
     border-bottom: $line;
+    &:nth-child(7n) { border-right: 0; }
+  }
+  > a {
     padding: 8px 10px 10px;
     font-size: 14px;
     line-height: 1.35;
-    &.sat { border-right: 0; }
-    &.first:not(.sun) { box-shadow: -1px 0 0 var(--ink); }
     &:hover { background: var(--field); }
   }
   i { display: inline-grid; place-items: center; height: 26px; min-width: 26px; margin-left: -5px; font-style: normal; font-weight: 600; }
@@ -49,7 +51,7 @@ dialog {
   // 휴대폰에서는 날짜 목록으로
   @include mobile {
     display: block;
-    > b { display: none; }
+    > b, > .blank { display: none; }
     > a {
       display: grid;
       grid-template-columns: 32px 28px 60px minmax(0, 1fr);
@@ -58,7 +60,6 @@ dialog {
       padding: 10px var(--pad);
       border-right: 0;
       font-size: 16px;
-      &.first:not(.sun) { box-shadow: none; }
     }
     small { display: block; color: var(--soft); }
     i { margin: 0; height: 30px; min-width: 30px; }
