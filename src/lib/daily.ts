@@ -1,5 +1,6 @@
+import { FEATURED } from "../data/featured";
 import type { Cuisine, Recipe } from "../types";
-import { RECIPES, cuisineKeys, inCuisine, photoFirst } from "./catalog";
+import { RECIPES, cuisineKeys, findRecipe, inCuisine, photoFirst } from "./catalog";
 
 export const WEEK = [..."일월화수목금토"];
 export const today = new Date();
@@ -16,7 +17,10 @@ for (let i = 0; turns.length < RECIPES.length; i++)
 const ready = turns.filter((r) => r.image);
 const pool = ready.length ? ready : turns;
 
-export const menuOf = (d: Date) => pool[dayNumber(d) % pool.length];
+const dateKey = (d: Date) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+
+/** 직접 고른 메뉴가 있으면 그 메뉴를, 없으면 차례대로 */
+export const menuOf = (d: Date) => findRecipe(FEATURED[dateKey(d)]) ?? pool[dayNumber(d) % pool.length];
 
 /** 날짜마다 순서가 달라지는 종류별 추천. 사진이 있는 메뉴가 늘 앞에 온다 */
 export function picksOf(c: Cuisine, d: Date, count: number) {

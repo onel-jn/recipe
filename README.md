@@ -20,6 +20,7 @@ npm run build    # dist 폴더에 배포용 파일 만들기
 | --- | --- |
 | 레시피 추가, 수정 | `src/data/recipes.ts` |
 | 블로그 글 추가, 수정 | `src/data/posts.ts` |
+| 오늘의 추천 고르기 | `src/data/featured.ts` |
 | 제철 달력 수정 | `src/data/seasons.ts` |
 | 사진 넣기 | `public/images/` |
 | 색, 간격 | `src/styles/_base.scss`의 `:root` |
