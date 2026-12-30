@@ -19,6 +19,15 @@ import type { Recipe } from "../types";
 // ─────────────────────────────────────────────────────────────
 export const RECIPES: Recipe[] = [
   {
+    id: "jjimdak", name: "찜닭", full: "안동찜닭", cuisine: "korean", kind: "찜, 조림", image: "images/jjimdak.jpg",
+    aliases: ["닭찜"],
+    intro: "간장 양념에 닭과 채소를 졸이고 당면을 넣어 달큰하고 짭짤하게 먹는 찜닭입니다. 페페론치노로 살짝 매콤한 맛을 더해요.",
+    spec: [["조리법", "끓여서 졸이기"], ["맛", "달큰, 짭짤, 살짝 매콤"]],
+    ingredients: [["닭", "", "닭과 채소"], ["당근", "", "닭과 채소"], ["양파", "", "닭과 채소"], ["대파", "", "닭과 채소"], ["당면", "", "닭과 채소"], ["물", "500ml", "양념"], ["간장", "70ml", "양념"], ["미림", "150ml", "양념"], ["소주", "150ml", "양념"], ["알룰로스", "40g", "양념"], ["마늘", "1큰술", "양념"], ["페페론치노", "2개", "양념"], ["참기름", "한 번 두르기", "마무리"], ["물엿", "한 번 두르기", "마무리"], ["통깨", "", "마무리"]],
+    steps: [["팬에 닭을 담고 물, 미림, 소주, 마늘을 넣어 끓입니다. 떠오르는 거품은 걷어 냅니다.", "images/steps/jjimdak-1.jpg"], ["닭의 겉이 익으면 간장과 알룰로스를 넣고, 큼직하게 썬 당근, 양파, 대파와 페페론치노를 넣어 끓입니다.", "images/steps/jjimdak-2.jpg"], "당근이 부드러워지고 닭이 속까지 완전히 익도록 졸입니다.", "불린 당면을 넣고 양념이 배도록 저어 가며 익힙니다.", ["참기름과 물엿을 한 번씩 둘러 윤기를 내고 통깨를 뿌립니다.", "images/steps/jjimdak-3.jpg"]]
+  },
+
+  {
     id: "sausage-stir-fry", name: "소세지 야채볶음", cuisine: "korean", kind: "볶음, 반찬", image: "images/sausage-stir-fry.jpg",
     aliases: ["소시지 야채볶음", "쏘야", "소야", "비엔나 볶음"],
     intro: "칼집 낸 비엔나가 문어처럼 벌어지는 새콤달콤한 볶음입니다. 케첩 소스에 채소즙이 어우러져요.",
@@ -199,7 +208,8 @@ export const INGREDIENT_IMAGES: Record<string, string> = {
   "양송이버섯": "images/ingredients/button-mushroom.jpg",
   "리조또용 볶음쌀": "images/ingredients/risotto-rice.jpg",
   "식용유": "images/ingredients/olive-oil.jpg",
+  "닭": "images/ingredients/chicken.jpg",
 };
 
 // 다른 이름으로 검색해도 찾을 수 있게 합니다. 검색어: 레시피에 쓴 이름
-export const SAME_WORDS: Record<string, string> = { "계란": "달걀", "쇠고기": "소고기", "리소토": "리조또", "가리비": "관자", "야채": "채소", "올리브오일": "올리브유", "소시지": "소세지", "케찹": "케첩", "노른자": "달걀노른자", "파마산": "그라나파다노" };
+export const SAME_WORDS: Record<string, string> = { "계란": "달걀", "쇠고기": "소고기", "리소토": "리조또", "가리비": "관자", "야채": "채소", "올리브오일": "올리브유", "소시지": "소세지", "케찹": "케첩", "참이슬": "소주", "닭고기": "닭", "노른자": "달걀노른자", "파마산": "그라나파다노" };
