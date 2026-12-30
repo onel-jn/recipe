@@ -19,6 +19,17 @@ import type { Recipe } from "../types";
 // ─────────────────────────────────────────────────────────────
 export const RECIPES: Recipe[] = [
   {
+    id: "jeonbokcho", name: "전복초", cuisine: "korean", kind: "조림", image: "images/jeonbokcho.jpg", post: "korean-plating",
+    aliases: ["전복조림", "전복 간장조림"],
+    intro: "홍합초를 전복으로 응용한 조림입니다. 칼집을 촘촘히 낸 전복이 꽃처럼 벌어지고, 사이사이에 달큰한 간장이 배어요.",
+    tip: "칼집은 끝까지 자르지 말고 살 두께의 절반쯤만 넣으세요.",
+    spec: [["조리법", "조림장에 조리기"], ["칼집", "촘촘한 격자"]],
+    ingredients: [["전복", "3마리", "주재료"], ["대파", "흰 부분 1토막", "주재료"], ["마늘", "2쪽", "주재료"], ["생강", "15g", "주재료"], ["진간장", "1큰술", "조림장"], ["설탕", "1큰술", "조림장"], ["물", "1/4컵", "조림장"], ["참기름", "약간", "마무리"], ["후추", "약간", "마무리"], ["풋고추", "1개", "마무리"], ["통깨", "약간", "마무리"]],
+    steps: [["전복은 솔로 문질러 씻습니다. 껍데기에서 살을 떼어 내장을 분리하고 입 쪽의 딱딱한 이빨을 떼어 냅니다.", "images/steps/jeonbokcho-1.jpg"], "살 윗면에 격자로 촘촘하게 칼집을 넣습니다.", "대파는 2cm로 토막 내고, 마늘과 생강은 편으로, 풋고추는 어슷하게 썹니다.", "냄비에 진간장, 설탕, 물을 끓이고 전복을 넣어 국물을 끼얹으며 조립니다.", "국물이 자작해지면 생강, 마늘, 대파를 넣고 속까지 익힌 뒤 참기름과 후추를 넣습니다.", ["접시 가운데에 전복을 모아 담고 풋고추를 꽃잎처럼 올립니다.", "images/steps/jeonbokcho-2.jpg"], ["통깨를 뿌리고 남은 조림장을 접시에 선처럼 둘러 마무리합니다.", "images/steps/jeonbokcho-3.jpg"]],
+    tips: [["불 조절", "오래 조리면 질겨집니다. 전복이 익고 윤기가 돌면 불을 끄세요."], ["담을 때", "세 개를 가운데로 모으고 접시를 넓게 비우면 전복이 더 돋보입니다."]]
+  },
+
+  {
     id: "jjimdak", name: "찜닭", full: "안동찜닭", cuisine: "korean", kind: "찜, 조림", image: "images/jjimdak.jpg",
     aliases: ["닭찜"],
     intro: "간장 양념에 닭과 채소를 졸이고 당면을 넣어 달큰하고 짭짤하게 먹는 찜닭입니다. 페페론치노로 살짝 매콤한 맛을 더해요.",
@@ -448,6 +459,7 @@ export const INGREDIENT_IMAGES: Record<string, string> = {
   "리조또용 볶음쌀": "images/ingredients/risotto-rice.jpg",
   "식용유": "images/ingredients/olive-oil.jpg",
   "닭": "images/ingredients/chicken.jpg",
+  "전복": "images/ingredients/abalone.jpg",
 };
 
 // 다른 이름으로 검색해도 찾을 수 있게 합니다. 검색어: 레시피에 쓴 이름

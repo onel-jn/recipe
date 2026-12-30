@@ -68,10 +68,10 @@ export const POSTS: Post[] = [
   },
 
   {
-    id: "korean-plating", category: "플레이팅", image: "",
+    id: "korean-plating", category: "플레이팅", image: "images/steps/jeonbokcho-3.jpg",
     title: "한식을 근사하게 담는 법, 비우고 맞추기",
     intro: "한식은 푸짐하게 담아야 할 것 같지만, 다과상이나 궁중 음식을 보면 의외로 빈자리가 많습니다. 집에 있는 그릇으로도 할 수 있는 담는 법을 모았어요.",
-    recipes: ["yukhoe", "chiljeolpan", "tangpyeongchae"],
+    recipes: ["jeonbokcho", "yukhoe", "chiljeolpan", "tangpyeongchae"],
     sections: [
       ["빈자리가 음식을 돋보이게 한다",
         "그릇을 가득 채우면 시선이 흩어집니다. 백자 접시에 약과 몇 개만 놓았을 때 더 귀해 보이는 것처럼, 여백은 음식을 봐 달라는 신호예요.",
