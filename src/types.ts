@@ -18,6 +18,8 @@ export interface Recipe {
   ingredients: Ingredient[];
   steps: string[];
   more?: { title: string; steps: string[] };
+  /** 순서 아래에 모아 보여 주는 요령 */
+  tips?: [topic: string, text: string][];
 }
 
 export type Block =

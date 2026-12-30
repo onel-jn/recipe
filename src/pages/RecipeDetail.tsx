@@ -99,6 +99,19 @@ export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch
               <Steps steps={r.more.steps} />
             </>
           )}
+          {r.tips && (
+            <>
+              <h2>맛있게 만드는 팁</h2>
+              <dl className="tips">
+                {r.tips.map(([topic, text]) => (
+                  <div key={topic}>
+                    <dt>{topic}</dt>
+                    <dd>{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
         </div>
       </article>
 

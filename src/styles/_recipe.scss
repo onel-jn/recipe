@@ -84,4 +84,15 @@
     @include tablet { grid-template-columns: 36px minmax(0, 1fr); font-size: 17px; }
   }
   ol + h2 { margin-top: 56px; }
+  .tips div {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 4px 16px;
+    padding: 16px 0;
+    border-top: $hair;
+    line-height: 1.6;
+    &:first-child { border-color: var(--ink); }
+    dt { font-weight: 600; }
+    @include mobile { grid-template-columns: 92px minmax(0, 1fr); }
+  }
 }
