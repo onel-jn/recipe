@@ -143,6 +143,11 @@ export const INGREDIENT_IMAGES: Record<string, string> = {
   "채소": "images/ingredients/vegetables.jpg",
   "생크림": "images/ingredients/whipping-cream.jpg",
   "고르곤졸라치즈": "images/ingredients/gorgonzola.jpg",
+  "달걀": "images/ingredients/egg.jpg",
+  "발사믹 식초": "images/ingredients/balsamic-vinegar.jpg",
+  "마요네즈": "images/ingredients/mayonnaise.jpg",
+  "광어": "images/ingredients/halibut.jpg",
+  "피스타치오": "images/ingredients/pistachio.jpg",
 };
 
 // 다른 이름으로 검색해도 찾을 수 있게 합니다. 검색어: 레시피에 쓴 이름
