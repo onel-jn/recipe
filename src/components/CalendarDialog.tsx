@@ -4,6 +4,7 @@ import { RECIPES } from "../lib/catalog";
 import { today } from "../lib/daily";
 import type { Season } from "../types";
 import { Arrow, Icon } from "./Icons";
+import { Scrollbar } from "./Scrollbar";
 
 const GROUPS: [keyof Season, string][] = [
   ["seafood", "해산물"],
@@ -19,12 +20,14 @@ const recipesWith = (ingredient?: string) =>
 export function CalendarDialog({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [month, setMonth] = useState(today.getMonth());
+  const [to, setTo] = useState<"next" | "prev">();
 
   useEffect(() => {
     if (!dialog.current!.open) dialog.current!.showModal();
   }, []);
 
   const pick = (m: number) => {
+    if (m !== month) setTo(m > month ? "next" : "prev");
     setMonth((m + 12) % 12);
     dialog.current!.scrollTop = 0;
   };
@@ -39,6 +42,7 @@ export function CalendarDialog({ onClose }: { onClose: () => void }) {
         if (t === dialog.current || t.closest("a")) dialog.current!.close();
       }}
     >
+      <Scrollbar />
       <div className="calendar-head">
         <h2 id="calendar-title">{month + 1}월 제철 음식</h2>
         <button type="button" aria-label="이전 달" onClick={() => pick(month - 1)}>
@@ -60,26 +64,28 @@ export function CalendarDialog({ onClose }: { onClose: () => void }) {
         ))}
       </div>
 
-      <div className="season">
-        {GROUPS.map(([key, label]) => (
-          <section key={key}>
-            <h3>{label}</h3>
-            <ul>
-              {SEASONS[month][key].map(([name, dishes, ingredient]) => (
-                <li key={name}>
-                  <b>{name}</b>
-                  <p>{dishes}</p>
-                  {recipesWith(ingredient).map((r) => (
-                    <a key={r.id} href={`#${r.id}`}>
-                      {r.name}
-                      <Arrow />
-                    </a>
-                  ))}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+      <div className="season-clip">
+        <div className="season" key={month} data-to={to}>
+          {GROUPS.map(([key, label]) => (
+            <section key={key}>
+              <h3>{label}</h3>
+              <ul>
+                {SEASONS[month][key].map(([name, dishes, ingredient]) => (
+                  <li key={name}>
+                    <b>{name}</b>
+                    <p>{dishes}</p>
+                    {recipesWith(ingredient).map((r) => (
+                      <a key={r.id} href={`#${r.id}`}>
+                        {r.name}
+                        <Arrow />
+                      </a>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
       </div>
     </dialog>
   );

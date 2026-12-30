@@ -1,6 +1,6 @@
 import { BlogFeature } from "../components/BlogFeature";
 import { RecipeCard } from "../components/Cards";
-import { PillLink, TitleCell } from "../components/Common";
+import { PantryLink, PillLink, TitleCell } from "../components/Common";
 import { Grid } from "../components/Grid";
 import { Slot } from "../components/Slot";
 import { CUISINES, cuisineKeys, inCuisine } from "../lib/catalog";
@@ -12,7 +12,7 @@ export function Home() {
     <>
       <section className="today">
         <a href={`#${menu.id}`} aria-label={`${menu.name} 레시피 보기`}>
-          <Slot name={menu.name} src={menu.image} />
+          <Slot name={menu.name} src={menu.image} eager />
         </a>
         <div>
           <p>
@@ -25,6 +25,8 @@ export function Home() {
           <PillLink to={menu.id}>레시피 보기</PillLink>
         </div>
       </section>
+
+      <PantryLink />
 
       {cuisineKeys.filter((c) => inCuisine(c).length > 0).map((c) => (
         <section className="shelf" key={c}>

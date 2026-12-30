@@ -21,3 +21,10 @@ export const TitleCell = ({ title, to }: { title: string; to: string }) => (
     <PillLink to={to}>모두 보기</PillLink>
   </div>
 );
+
+export const PantryLink = () => (
+  <a className="pantry-link" href="#pantry">
+    집에 있는 재료로 메뉴 찾기
+    <Arrow />
+  </a>
+);

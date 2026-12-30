@@ -39,12 +39,30 @@ export function ShareButton({ recipe: r }: { recipe: Recipe }) {
   );
 }
 
-export function ShoppingButton({ recipe }: { recipe: Recipe }) {
+export function ShoppingButton({ recipe, by, label }: { recipe: Recipe; by: number; label: string }) {
   const [notice, tell] = useNotice();
   return (
-    <button type="button" className="action" onClick={async () => tell(await copy(shoppingList(recipe)), "목록을 복사했어요")}>
+    <button type="button" className="action" onClick={async () => tell(await copy(shoppingList(recipe, by, label)), "목록을 복사했어요")}>
       <Icon name={notice ? "check" : "copy"} />
       <span role="status">{notice || "장보기 목록 복사"}</span>
     </button>
+  );
+}
+
+/** 분량을 한 단계씩 줄이고 늘린다 */
+export function ServingStepper({ labels, at, onChange }: { labels: string[]; at: number; onChange: (at: number) => void }) {
+  return (
+    <div className="servings">
+      <span id="servings">분량</span>
+      <div role="group" aria-labelledby="servings">
+        <button type="button" aria-label="분량 줄이기" disabled={at === 0} onClick={() => onChange(at - 1)}>
+          <Icon name="minus" />
+        </button>
+        <output>{labels[at]}</output>
+        <button type="button" aria-label="분량 늘리기" disabled={at === labels.length - 1} onClick={() => onChange(at + 1)}>
+          <Icon name="plus" />
+        </button>
+      </div>
+    </div>
   );
 }

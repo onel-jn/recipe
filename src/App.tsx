@@ -6,6 +6,7 @@ import { go, useRoute } from "./lib/route";
 import { SITE, shareUrl } from "./lib/site";
 import { BlogList } from "./pages/BlogList";
 import { Home } from "./pages/Home";
+import { Pantry } from "./pages/Pantry";
 import { PostDetail } from "./pages/PostDetail";
 import { RecipeDetail } from "./pages/RecipeDetail";
 import { RecipeList } from "./pages/RecipeList";
@@ -68,7 +69,7 @@ export function App() {
     return () => removeEventListener("scroll", onScroll);
   }, [route]);
 
-  const pageName = recipe?.name ?? post?.title ?? (isCuisine(route) ? CUISINES[route] : { recipes: "레시피", blog: "블로그" }[route]);
+  const pageName = recipe?.name ?? post?.title ?? (isCuisine(route) ? CUISINES[route] : { recipes: "레시피", blog: "블로그", pantry: "재료로 찾기" }[route]);
   useEffect(() => {
     document.title = pageName ? `${pageName} | Recipe` : "Recipe | 집밥 레시피와 제철 요리 노트";
   }, [pageName]);
@@ -93,6 +94,8 @@ export function App() {
     <RecipeList cuisine={route} />
   ) : route === "recipes" ? (
     <RecipeList />
+  ) : route === "pantry" ? (
+    <Pantry />
   ) : route === "blog" ? (
     <BlogList />
   ) : route === "search" ? (
@@ -101,7 +104,7 @@ export function App() {
     <Home />
   );
 
-  const tab = recipe || isCuisine(route) || route === "recipes" ? "recipes" : post || route === "blog" ? "blog" : undefined;
+  const tab = recipe || isCuisine(route) || route === "recipes" || route === "pantry" ? "recipes" : post || route === "blog" ? "blog" : undefined;
 
   return (
     <>

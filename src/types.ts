@@ -18,6 +18,8 @@ export interface Recipe {
   aliases?: string[];
   spec?: [label: string, value: string][];
   post?: string;
+  /** 적어 둔 분량이 몇 인분인지. 적으면 인분으로 조절하고, 없으면 배수로 조절한다 */
+  servings?: number;
   ingredients: Ingredient[];
   steps: Step[];
   more?: { title: string; steps: Step[] };

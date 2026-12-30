@@ -1,4 +1,5 @@
 import { RecipeCard } from "../components/Cards";
+import { PillLink } from "../components/Common";
 import { Grid } from "../components/Grid";
 import { CUISINES, RECIPES, cuisineKeys, inCuisine } from "../lib/catalog";
 import type { Cuisine } from "../types";
@@ -9,6 +10,7 @@ export function RecipeList({ cuisine }: { cuisine?: Cuisine }) {
     <section className="list">
       <header>
         <h1>레시피</h1>
+        <PillLink to="pantry">재료로 찾기</PillLink>
       </header>
       <nav className="tabs" aria-label="요리 종류">
         <a href="#recipes" aria-current={!cuisine || undefined}>

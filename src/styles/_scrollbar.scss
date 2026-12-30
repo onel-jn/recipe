@@ -1,0 +1,23 @@
+// 얇은 검정 스크롤바. 마우스를 올렸을 때만 보이고 자리를 차지하지 않는다. 휴대폰은 기본 모양을 쓴다
+.scrollbar { display: none; }
+
+@media (hover: hover) {
+  :has(> .scrollbar) { scrollbar-width: none; }
+  .scrollbar {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    height: 0;
+    > div {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 12px; // 잡기 쉽게 넓히고, 보이는 막대는 4px
+      opacity: 0;
+      transition: opacity .2s;
+      &::before { content: ""; position: absolute; inset: 3px 3px 3px 5px; border-radius: 99px; background: var(--ink); }
+    }
+  }
+  :hover > .scrollbar > div, .scrollbar > div:active { opacity: 1; }
+}

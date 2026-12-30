@@ -21,10 +21,11 @@ npm run build    # dist 폴더에 배포용 파일 만들기
 | 레시피 추가, 수정 | `src/data/recipes.ts` |
 | 블로그 글 추가, 수정 | `src/data/posts.ts` |
 | 오늘의 추천 고르기 | `src/data/featured.ts` |
+| 재료로 찾기에 나오는 재료 | `src/data/pantry.ts` |
 | 제철 달력 수정 | `src/data/seasons.ts` |
 | 사진 넣기 | `public/images/` |
 | 색, 간격 | `src/styles/_base.scss`의 `:root` |
-| 화면별 스타일 | `src/styles/` (header, home, list, recipe, post, calendar) |
+| 화면별 스타일 | `src/styles/` (header, home, list, recipe, pantry, post, calendar, motion) |
 | 화면 구성 | `src/pages/` |
 | 카드, 상단 바, 달력 | `src/components/` |
 | 검색, 날짜별 추천 | `src/lib/` |
@@ -42,6 +43,7 @@ npm run build    # dist 폴더에 배포용 파일 만들기
   image: "images/doenjang.jpg",   // 비우면 회색 이미지 자리가 보임
   intro: "한 줄 소개",
   spec: [["분량", "2인분"], ["조리 시간", "25분"]],
+  servings: 2,                    // 재료 양이 몇 인분인지. 빼면 배수로 조절
   ingredients: [["된장", "2큰술"], ["두부", "1/2모"]],
   steps: ["첫 번째 순서", "두 번째 순서"],
 }

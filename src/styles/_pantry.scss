@@ -1,0 +1,123 @@
+@use "tokens" as *;
+
+// 왼쪽에서 재료를 고르고 오른쪽에서 메뉴를 본다. 휴대폰에서는 위아래로 이어진다
+.pantry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: $line;
+  @include mobile { grid-template-columns: minmax(0, 1fr); }
+
+  .pick {
+    border-right: $line;
+    @include mobile { border-right: 0; }
+    > header { padding: clamp(28px, 3vw, 52px) var(--pad) var(--pad); p { margin-top: 12px; max-width: 32em; color: var(--soft); } }
+    > div { padding: 18px var(--pad) 28px; border-top: $line; }
+    h2 { margin-bottom: 16px; font-size: 19px; }
+    ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px clamp(8px, .8vw, 14px); }
+    @media (max-width: 1279px) { ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    button { position: relative; display: block; width: 100%; font-size: 14px; line-height: 1.35; text-align: center; }
+    .slot { aspect-ratio: 1; margin-bottom: 6px; font-size: 12px; transition: box-shadow .15s; }
+    b { font-weight: 500; }
+    .mark {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      opacity: 0;
+      transform: scale(.6);
+      transition: opacity .15s, transform .15s;
+      svg { width: 14px; stroke-width: 2.2; }
+    }
+    button:hover b { text-decoration: underline; text-underline-offset: 4px; }
+    [aria-pressed="true"] {
+      .slot { box-shadow: 0 0 0 2px var(--ink); }
+      .mark { opacity: 1; transform: none; }
+      b { font-weight: 700; }
+    }
+  }
+
+  .cookable {
+    scroll-margin-top: var(--bar);
+    @include mobile { border-top: $line; min-height: 60vh; }
+    // 재료를 고르는 동안 결과가 따라온다
+    .stick {
+      position: sticky;
+      top: var(--bar);
+      max-height: calc(100dvh - var(--bar));
+      overflow-y: auto;
+      @include mobile { position: static; max-height: none; }
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px var(--pad);
+      background: var(--paper);
+      border-bottom: $line;
+      @include mobile { position: static; }
+      h2 { font-size: 22px; line-height: 1.4; }
+      button { color: var(--soft); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; &:hover { color: var(--ink); } }
+    }
+    .empty { padding: var(--pad); color: var(--soft); }
+    a {
+      display: grid;
+      grid-template-columns: 116px minmax(0, 1fr) 20px;
+      align-items: center;
+      gap: 18px;
+      padding-right: var(--pad);
+      border-bottom: $hair;
+      &:hover { background: var(--field); }
+      .slot { aspect-ratio: 1; font-size: 12px; }
+      > div:not(.slot) { padding: 12px 0; }
+      h3 { margin-bottom: 4px; font-size: 18px; }
+      p { font-size: 14px; line-height: 1.5; color: var(--soft); }
+      p b { color: var(--ink); font-weight: 600; }
+      @include mobile { grid-template-columns: 104px minmax(0, 1fr) 18px; gap: 14px; .slot { align-self: stretch; aspect-ratio: auto; min-height: 104px; } }
+    }
+  }
+
+  .to-results {
+    display: none;
+    @include mobile {
+      display: block;
+      position: fixed;
+      z-index: 4;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      padding: 14px 28px;
+      border-radius: 99px;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 600;
+      line-height: 24px;
+      white-space: nowrap;
+    }
+  }
+}
+
+// 메인과 레시피 목록에서 이 화면으로 가는 줄
+.pantry-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px var(--pad);
+  border-bottom: $line;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.35;
+  &:hover { background: var(--field); }
+  @include mobile { padding-block: 18px; font-size: 17px; }
+}

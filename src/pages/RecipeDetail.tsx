@@ -1,12 +1,14 @@
+import { useState } from "react";
 import { RecipeCard } from "../components/Cards";
 import { Crumb, PillLink } from "../components/Common";
 import { Grid } from "../components/Grid";
 import { Arrow } from "../components/Icons";
-import { ShareButton, ShoppingButton } from "../components/RecipeActions";
+import { ServingStepper, ShareButton, ShoppingButton } from "../components/RecipeActions";
 import { Slot } from "../components/Slot";
 import { INGREDIENT_IMAGES } from "../data/recipes";
 import { CUISINES, RECIPES, findPost, photoFirst } from "../lib/catalog";
 import { dayNumber, today } from "../lib/daily";
+import { canScale, scaleAmount, scaleIngredients, servingOptions } from "../lib/servings";
 import type { Recipe, Step } from "../types";
 
 const Steps = ({ steps }: { steps: Step[] }) => (
@@ -34,12 +36,16 @@ function othersOf(recipe: Recipe) {
 
 export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch: (q: string) => void }) {
   const post = findPost(r.post);
+  const options = servingOptions(r);
+  const [at, setAt] = useState(() => options.findIndex((o) => o.by === 1));
+  const { by, label } = options[at];
+  const ingredients = scaleIngredients(r.ingredients, by);
   const groups = [...new Set(r.ingredients.map((i) => i[2] ?? ""))];
   return (
     <>
       <article className="recipe">
         <div className="recipe-photo">
-          <Slot name={r.name} src={r.image} />
+          <Slot name={r.name} src={r.image} eager />
         </div>
 
         <div className="recipe-head">
@@ -62,7 +68,7 @@ export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch
               {r.spec.map(([label, value]) => (
                 <div key={label}>
                   <dt>{label}</dt>
-                  <dd>{value}</dd>
+                  <dd>{label === "분량" ? scaleAmount(value, by) : value}</dd>
                 </div>
               ))}
             </dl>
@@ -81,18 +87,20 @@ export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch
         <div className="ingredients">
           <div className="with-action">
             <h2>재료</h2>
-            <ShoppingButton recipe={r} />
+            <ShoppingButton recipe={r} by={by} label={by === 1 ? "" : label} />
           </div>
+          {canScale(r) && <ServingStepper labels={options.map((o) => o.label)} at={at} onChange={setAt} />}
+          {by !== 1 && <p className="servings-note">재료의 양만 바뀌고 만드는 법은 그대로예요. 간은 맛을 보며 맞추고, 익히는 시간도 양에 맞게 살펴 주세요.</p>}
           {groups.map((g) => (
             <div key={g}>
               {g && <h3>{g}</h3>}
               <ul>
-                {r.ingredients.filter((i) => (i[2] ?? "") === g).map(([name, amount]) => (
+                {ingredients.filter((i) => (i[2] ?? "") === g).map(([name, amount]) => (
                   <li key={name}>
                     <button type="button" title={`${name} 들어가는 메뉴 찾기`} onClick={() => onSearch(name)}>
                       <Slot name={name} src={INGREDIENT_IMAGES[name]} />
                       <b>{name}</b>
-                      <i>{amount}</i>
+                      <i key={amount}>{amount}</i>
                     </button>
                   </li>
                 ))}
