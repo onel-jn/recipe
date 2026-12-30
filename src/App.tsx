@@ -2,12 +2,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CalendarDialog } from "./components/CalendarDialog";
 import { RandomDialog } from "./components/RandomDialog";
 import { Header } from "./components/Header";
-import { CUISINES, findPost, findRecipe, isCuisine } from "./lib/catalog";
+import { CUISINES, LOW_NAME, cuisineKeys, findPost, findRecipe, isCuisine, isLow } from "./lib/catalog";
 import { go, useRoute } from "./lib/route";
 import { SITE, postUrl, shareUrl } from "./lib/site";
 import { BlogList } from "./pages/BlogList";
 import { Home } from "./pages/Home";
 import { Pantry } from "./pages/Pantry";
+import { LowList } from "./pages/LowList";
 import { PostDetail } from "./pages/PostDetail";
 import { RecipeDetail } from "./pages/RecipeDetail";
 import { RecipeList } from "./pages/RecipeList";
@@ -72,7 +73,7 @@ export function App() {
     return () => removeEventListener("scroll", onScroll);
   }, [route]);
 
-  const pageName = recipe?.name ?? post?.title ?? (isCuisine(route) ? CUISINES[route] : { recipes: "레시피", blog: "블로그", pantry: "재료로 찾기" }[route]);
+  const pageName = recipe?.name ?? post?.title ?? (isCuisine(route) ? CUISINES[route] : isLow(route) ? LOW_NAME : { recipes: "레시피", blog: "블로그", pantry: "재료로 찾기" }[route]);
   useEffect(() => {
     document.title = pageName ? `${pageName} | Recipe` : "Recipe | 집밥 레시피와 제철 요리 노트";
   }, [pageName]);
@@ -95,6 +96,8 @@ export function App() {
     <PostDetail post={post} />
   ) : isCuisine(route) ? (
     <RecipeList cuisine={route} />
+  ) : isLow(route) ? (
+    <LowList cuisine={cuisineKeys.find((c) => route.endsWith(`-${c}`))} />
   ) : route === "recipes" ? (
     <RecipeList />
   ) : route === "pantry" ? (
@@ -107,7 +110,7 @@ export function App() {
     <Home />
   );
 
-  const tab = recipe || isCuisine(route) || route === "recipes" || route === "pantry" ? "recipes" : post || route === "blog" ? "blog" : undefined;
+  const tab = isLow(route) || recipe?.low ? "low" : recipe || isCuisine(route) || route === "recipes" || route === "pantry" ? "recipes" : post || route === "blog" ? "blog" : undefined;
 
   return (
     <>

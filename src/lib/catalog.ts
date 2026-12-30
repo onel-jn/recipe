@@ -11,5 +11,10 @@ export const cuisineKeys = Object.keys(CUISINES) as Cuisine[];
 
 export const isCuisine = (key: string): key is Cuisine => key in CUISINES;
 export const inCuisine = (c: Cuisine) => RECIPES.filter((r) => r.cuisine === c);
+/** 저염저칼륨식 화면은 #low, 종류별로는 #low-korean처럼 쓴다 */
+export const LOW = "low";
+export const LOW_NAME = "저염저칼륨식";
+export const LOW_RECIPES = RECIPES.filter((r) => r.low);
+export const isLow = (key: string) => key === LOW || (key.startsWith(`${LOW}-`) && isCuisine(key.slice(LOW.length + 1)));
 export const findRecipe = (id?: string) => RECIPES.find((r) => r.id === id);
 export const findPost = (id?: string) => POSTS.find((p) => p.id === id);

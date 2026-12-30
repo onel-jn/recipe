@@ -20,7 +20,7 @@ const parse = (s: string) => {
 
 function format(n: number, unit: string) {
   // 무게와 부피는 소수로, 큰술이나 개수는 1/2처럼 분수로 적는다
-  if (/^(kg|ml|g|L)$/.test(unit)) return String(n >= 10 ? Math.round(n) : Math.round(n * 10) / 10);
+  if (/^(kg|ml|g|L)$/.test(unit)) return String(n >= 20 ? Math.round(n) : Math.round(n * 10) / 10);
   const whole = Math.floor(n + 0.01);
   const rest = n - whole;
   if (Math.abs(rest) < 0.02) return String(whole);

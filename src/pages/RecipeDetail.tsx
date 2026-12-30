@@ -6,11 +6,13 @@ import { Arrow } from "../components/Icons";
 import { KeepAwake, ServingStepper, ShareButton, ShoppingButton } from "../components/RecipeActions";
 import { Slot } from "../components/Slot";
 import { INGREDIENT_IMAGES } from "../data/recipes";
-import { CUISINES, RECIPES, findPost, photoFirst } from "../lib/catalog";
+import { CUISINES, LOW, LOW_NAME, LOW_RECIPES, RECIPES, findPost, photoFirst } from "../lib/catalog";
 import { dayNumber, today } from "../lib/daily";
 import { canScale, scaleAmount, scaleIngredients, servingOptions } from "../lib/servings";
 import { shareUrl } from "../lib/site";
 import type { Recipe, Step } from "../types";
+
+const NUTRIENTS = [["열량", "kcal"], ["단백질", "g"], ["나트륨", "mg"], ["칼륨", "mg"], ["인", "mg"]] as const;
 
 const Steps = ({ steps }: { steps: Step[] }) => (
   <ol>
@@ -29,6 +31,11 @@ const Steps = ({ steps }: { steps: Step[] }) => (
 
 /** 사진이 있는 메뉴, 같은 종류 순으로 네 개. 날마다 순서가 바뀐다 */
 function othersOf(recipe: Recipe) {
+  if (recipe.low) {
+    // 저염저칼륨식을 보던 사람에게는 같은 식단의 메뉴만 권한다
+    const at = LOW_RECIPES.indexOf(recipe) + 1;
+    return [...LOW_RECIPES.slice(at), ...LOW_RECIPES.slice(0, at - 1)].slice(0, 4);
+  }
   const same = RECIPES.filter((r) => r !== recipe && r.cuisine === recipe.cuisine);
   const rest = RECIPES.filter((r) => r.cuisine !== recipe.cuisine);
   const from = same.length ? dayNumber(today) % same.length : 0;
@@ -52,7 +59,7 @@ export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch
         <div className="recipe-head">
           <div className="title">
             <div className="with-action">
-              <Crumb to={r.cuisine}>{CUISINES[r.cuisine]}</Crumb>
+              {r.low ? <Crumb to={LOW}>{LOW_NAME}</Crumb> : <Crumb to={r.cuisine}>{CUISINES[r.cuisine]}</Crumb>}
               <ShareButton title={`${r.name} 레시피`} url={shareUrl(r.id)} />
             </div>
             <div>
@@ -74,6 +81,19 @@ export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch
               ))}
             </dl>
           )}
+          {r.nutrition && (
+            <div className="nutrition">
+              <h2>1인분 영양</h2>
+              <dl>
+                {NUTRIENTS.map(([name, unit], i) => (
+                  <div key={name}>
+                    <dt>{name}</dt>
+                    <dd>{r.nutrition![i] == null ? <small>확인 중</small> : <>{r.nutrition![i]}<small>{unit}</small></>}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
           {post && (
             <a className="related-post" href={`#${post.id}`}>
               <span>
@@ -91,7 +111,7 @@ export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch
             <ShoppingButton recipe={r} by={by} label={by === 1 ? "" : label} />
           </div>
           {canScale(r) && <ServingStepper labels={options.map((o) => o.label)} at={at} onChange={setAt} />}
-          {by !== 1 && <p className="servings-note">재료의 양만 바뀌고 만드는 법은 그대로예요. 간은 맛을 보며 맞추고, 익히는 시간도 양에 맞게 살펴 주세요.</p>}
+          {by !== 1 && <p className="servings-note">재료의 양만 바뀌고 만드는 법은 그대로예요. {r.low ? "한 사람이 먹는 양은 1인분을 지켜 주세요." : "간은 맛을 보며 맞추고, 익히는 시간도 양에 맞게 살펴 주세요."}</p>}
           {groups.map((g) => (
             <div key={g}>
               {g && <h3>{g}</h3>}
@@ -141,7 +161,7 @@ export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch
       <section className="shelf">
         <div className="band">
           <h2>다른 메뉴</h2>
-          <PillLink to="recipes">모두 보기</PillLink>
+          <PillLink to={r.low ? LOW : "recipes"}>모두 보기</PillLink>
         </div>
         <Grid>{othersOf(r).map((x) => <RecipeCard key={x.id} recipe={x} />)}</Grid>
       </section>

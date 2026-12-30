@@ -41,6 +41,15 @@
     dt { color: var(--soft); }
     dd { font-weight: 600; text-align: right; }
   }
+  .nutrition {
+    h2 { margin-bottom: 12px; font-size: 16px; }
+    dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    div + div { padding-left: clamp(8px, 1vw, 16px); border-left: $hair; }
+    dt { font-size: 14px; color: var(--soft); }
+    dd { margin: 2px 0 0; font-size: clamp(15px, 1.4vw, 19px); font-weight: 700; letter-spacing: -.03em; line-height: 1.4; }
+    small { margin-left: 1px; font-size: 12px; font-weight: 500; }
+    @include mobile { dd small { display: block; margin: 0; } }
+  }
   .related-post {
     display: flex;
     align-items: center;

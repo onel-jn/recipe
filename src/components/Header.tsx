@@ -1,9 +1,10 @@
 import { useRef } from "react";
+import { LOW, LOW_NAME } from "../lib/catalog";
 import { Dice } from "./Dice";
 import { Icon } from "./Icons";
 
 interface Props {
-  tab?: "recipes" | "blog";
+  tab?: "recipes" | "blog" | "low";
   query: string;
   onSearch: (value: string) => void;
   onDice: () => void;
@@ -23,6 +24,9 @@ export function Header({ tab, query, onSearch, onDice, onCalendar }: Props) {
         </a>
         <a href="#blog" aria-current={tab === "blog" || undefined}>
           블로그
+        </a>
+        <a href={`#${LOW}`} aria-current={tab === "low" || undefined}>
+          {LOW_NAME}
         </a>
       </nav>
       <div className="tools">

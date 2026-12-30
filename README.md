@@ -22,6 +22,7 @@ npm run build    # dist 폴더에 배포용 파일 만들기
 | 블로그 글 추가, 수정 | `src/data/posts.ts` |
 | 오늘의 추천 고르기 | `src/data/featured.ts` |
 | 홈 화면 앱 이름, 아이콘 | `public/manifest.webmanifest`, `public/icon-*.png` |
+| 저염저칼륨식에 나오는 메뉴 | `src/data/low.ts` |
 | 재료로 찾기에 나오는 재료 | `src/data/pantry.ts` |
 | 제철 달력 수정 | `src/data/seasons.ts` |
 | 사진 넣기 | `public/images/` |

@@ -62,3 +62,20 @@
     p { grid-column: 2; padding: 4px 0 0; }
   }
 }
+
+// 저염저칼륨식 화면
+.low {
+  .note { display: flex; flex-wrap: wrap; gap: 0 12px; span { white-space: nowrap; } }
+  > header p { max-width: 30em; color: var(--soft); }
+  .empty { padding-bottom: var(--pad); }
+}
+.low-tips {
+  h2 { padding: var(--gap) var(--pad) 20px; font-size: 22px; }
+  dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: $line; }
+  dl > div { padding: var(--pad); + div { border-left: $line; } }
+  dt { margin-bottom: 8px; font-size: 17px; font-weight: 700; letter-spacing: -.03em; }
+  dd { margin: 0; font-size: 15px; line-height: 1.65; color: var(--soft); }
+  > p { padding: 18px var(--pad) 48px; font-size: 14px; color: var(--soft); a { text-decoration: underline; text-underline-offset: 4px; } }
+  @include tablet { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); > div:nth-child(3) { border-left: 0; } > div:nth-child(n + 3) { border-top: $line; } } }
+  @include mobile { dl { grid-template-columns: minmax(0, 1fr); > div + div { border-left: 0; border-top: $line; } } }
+}
