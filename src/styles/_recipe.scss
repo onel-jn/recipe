@@ -48,7 +48,6 @@
     dt { font-size: 14px; color: var(--soft); }
     dd { margin: 2px 0 0; font-size: clamp(15px, 1.4vw, 19px); font-weight: 700; letter-spacing: -.03em; line-height: 1.4; }
     small { margin-left: 1px; font-size: 12px; font-weight: 500; }
-    p { margin-top: 14px; font-size: 14px; color: var(--soft); }
     @include mobile { dd small { display: block; margin: 0; } }
   }
   .related-post {

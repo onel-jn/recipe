@@ -8,8 +8,8 @@ import type { Recipe } from "../types";
 //               확실하지 않은 숫자는 null로 두면 "확인 중"으로 보입니다.
 //  양이 중요한 식단이니 숫자를 고칠 때는 꼭 원래 자료와 맞춰 보세요.
 // ─────────────────────────────────────────────────────────────
-/** 메뉴와 영양 수치를 참고한 책. 직접 만든 메뉴를 더할 때는 그 메뉴에 source: "" 를 적으면 출처가 보이지 않는다 */
-export const LOW_SOURCE = "《콩팥병을 이기는 매일 밥상》, 리스컴";
+/** 메뉴와 영양 수치를 참고한 책. 목록 화면 맨 아래에만 보인다 */
+export const LOW_SOURCE = "《콩팥병을 이기는 매일 밥상》";
 
 const MENUS: Recipe[] = [
   {
@@ -790,4 +790,4 @@ const MENUS: Recipe[] = [
   },
 ];
 
-export const LOW_MENUS: Recipe[] = MENUS.map((r) => ({ source: LOW_SOURCE, ...r, low: true, aliases: ["저염저칼륨식", "저염식", "저칼륨식"] }));
+export const LOW_MENUS: Recipe[] = MENUS.map((r) => ({ ...r, low: true, aliases: ["저염저칼륨식", "저염식", "저칼륨식"] }));

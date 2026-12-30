@@ -92,7 +92,6 @@ export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch
                   </div>
                 ))}
               </dl>
-              {r.source && <p>메뉴와 영양 수치 참고: {r.source}</p>}
             </div>
           )}
           {post && (
