@@ -434,6 +434,17 @@ export const RECIPES: Recipe[] = [
   },
 
   {
+    id: "salmon-bowl", name: "연어덮밥", cuisine: "japanese", kind: "덮밥", image: "images/salmon-bowl.jpg", post: "seafood-guide",
+    aliases: ["사케동", "연어동", "생연어덮밥"],
+    intro: "간장에 절인 양파를 밥에 얹고 두툼하게 썬 생연어를 둘러 담습니다. 양파 절임만 만들어 두면 금방 차릴 수 있어요.",
+    tip: "양파 간장 절임이 양념을 대신하니 따로 소스를 만들지 않아도 됩니다.",
+    spec: [["조리법", "얹어 내기"], ["연어", "큼직한 깍둑썰기"]],
+    ingredients: [["연어", "횟감용", "덮밥"], ["밥", "1공기", "덮밥"], ["와사비", "취향껏", "덮밥"], ["양파", "", "양파 간장 절임"], ["간장", "", "양파 간장 절임"]],
+    steps: ["양파를 채 썰어 간장에 절입니다.", "그릇에 밥을 담고 양파 간장 절임을 얹습니다.", "연어를 한입 크기로 큼직하게 썹니다.", "절임이 가운데 보이도록 연어를 둘러 올립니다.", ["가운데에 와사비를 올립니다.", "images/steps/salmon-bowl-1.jpg"]],
+    tips: [["연어", "익히지 않고 먹으니 횟감용으로 파는 신선한 연어를 쓰고, 먹기 직전까지 냉장하세요."], ["주의", "날생선이라 임신 중이거나 면역력이 약한 분, 어린아이에게는 권하지 않습니다."]]
+  },
+
+  {
     id: "takoyaki", name: "타코야끼", cuisine: "japanese", kind: "간식", image: "",
     aliases: ["타코야키", "문어빵"],
     intro: "튀김가루 반죽에 문어와 채소를 넣어 데굴데굴 굴려 굽는 문어빵입니다.",
@@ -485,6 +496,7 @@ export const INGREDIENT_IMAGES: Record<string, string> = {
   "닭": "images/ingredients/chicken.jpg",
   "전복": "images/ingredients/abalone.jpg",
   "문어": "images/ingredients/octopus.jpg",
+  "연어": "images/ingredients/salmon.jpg",
   "월계수잎": "images/ingredients/bay-leaf.jpg",
   "된장": "images/ingredients/doenjang.jpg",
   "참기름": "images/ingredients/sesame-oil.jpg",
