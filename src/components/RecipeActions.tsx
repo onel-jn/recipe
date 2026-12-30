@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { copy } from "../lib/clipboard";
 import { shoppingList } from "../lib/shopping";
-import { shareUrl } from "../lib/site";
 import type { Recipe } from "../types";
 import { Icon } from "./Icons";
 
@@ -17,13 +16,12 @@ function useNotice() {
 }
 
 /** 휴대폰에서는 공유 창을 열고, PC에서는 링크를 복사한다 */
-export function ShareButton({ recipe: r }: { recipe: Recipe }) {
+export function ShareButton({ title, url }: { title: string; url: string }) {
   const [notice, tell] = useNotice();
   const share = async () => {
-    const url = shareUrl(r.id);
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
       try {
-        await navigator.share({ title: `${r.name} 레시피`, url });
+        await navigator.share({ title, url });
         return;
       } catch (e) {
         if ((e as Error).name === "AbortError") return; // 공유 창을 그냥 닫음
@@ -64,5 +62,44 @@ export function ServingStepper({ labels, at, onChange }: { labels: string[]; at:
         </button>
       </div>
     </div>
+  );
+}
+
+/** 요리하는 동안 휴대폰 화면이 꺼지지 않게 한다. 다른 화면으로 가면 저절로 풀린다 */
+export function KeepAwake() {
+  const [on, setOn] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (!on) return;
+    let lock: WakeLockSentinel | undefined;
+    let left = false;
+    const hold = async () => {
+      if (document.visibilityState !== "visible" || (lock && !lock.released)) return;
+      try {
+        lock = await navigator.wakeLock.request("screen");
+        if (left) lock.release();
+      } catch {
+        if (left) return;
+        setOn(false);
+        setFailed(true);
+      }
+    };
+    hold();
+    // 다른 앱에 다녀오면 풀려 있으므로 다시 켠다
+    document.addEventListener("visibilitychange", hold);
+    return () => {
+      left = true;
+      document.removeEventListener("visibilitychange", hold);
+      lock?.release();
+    };
+  }, [on]);
+
+  if (!("wakeLock" in navigator) || !matchMedia("(pointer: coarse)").matches) return null;
+  return (
+    <button type="button" className="action" aria-pressed={on} onClick={() => { setFailed(false); setOn(!on); }}>
+      <Icon name={on ? "check" : "sun"} />
+      <span role="status">{failed ? "지금은 켤 수 없어요" : on ? "화면 켜 두는 중" : "화면 켜 두기"}</span>
+    </button>
   );
 }

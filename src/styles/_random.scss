@@ -1,0 +1,45 @@
+@use "tokens" as *;
+
+.dice {
+  stroke-width: 1.5;
+  circle { fill: currentColor; stroke: none; }
+  &.rolling { animation: roll .5s linear infinite; }
+}
+@keyframes roll { to { transform: rotate(360deg); } }
+
+// 주사위를 굴리면 뜨는 작은 창
+dialog.random {
+  width: min(420px, calc(100vw - 36px));
+  height: fit-content;
+  max-height: calc(100dvh - 36px);
+  margin: auto;
+  border: $line;
+  text-align: left;
+
+  .random-head {
+    display: flex;
+    border-bottom: $line;
+    h2 { flex: 1; padding: 14px 20px; font-size: 20px; line-height: 28px; }
+    button { width: 56px; display: grid; place-items: center; border-left: $line; &:hover { background: var(--field); } }
+    svg { width: 20px; }
+  }
+  .slot { height: min(420px, 100vw - 36px, 100dvh - 260px); img { transition: none; transform: none !important; } [hidden] { display: none; } }
+  .random-name {
+    padding: 16px 20px 18px;
+    border-top: $line;
+    h3 { font-size: 24px; }
+    p { margin-top: 2px; font-size: 15px; color: var(--soft); }
+    &.rolling h3 { color: var(--soft); }
+  }
+  .random-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: $line;
+    > * { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 56px; font-weight: 600; transition: opacity .2s; }
+    button:hover:not(:disabled) { background: var(--field); }
+    button:disabled { cursor: default; }
+    a { background: var(--ink); color: var(--paper); &[inert] { opacity: .35; } }
+    .dice { width: 22px; }
+    .arrow { width: 16px; height: 16px; }
+  }
+}

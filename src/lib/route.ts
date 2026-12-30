@@ -13,7 +13,10 @@ const read = () => location.hash.slice(1);
    목록의 음식 사진과 레시피의 큰 사진에 같은 이름을 붙이면 브라우저가 둘 사이를 이어서 움직인다 */
 let tapped: HTMLElement | null = null;
 let swiped = false;
-addEventListener("click", (e) => { tapped = (e.target as Element).closest("a")?.querySelector<HTMLElement>(".slot") ?? null; }, true);
+addEventListener("click", (e) => {
+  const link = (e.target as Element).closest("a");
+  tapped = link?.querySelector<HTMLElement>(".slot") ?? link?.closest("dialog")?.querySelector<HTMLElement>(".slot") ?? null;
+}, true);
 // 손가락으로 밀어 뒤로 가면 브라우저가 이미 움직임을 보여 주므로 겹치지 않게 한다
 addEventListener("popstate", (e) => { swiped = !!e.hasUAVisualTransition; });
 

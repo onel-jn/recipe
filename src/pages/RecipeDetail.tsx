@@ -3,12 +3,13 @@ import { RecipeCard } from "../components/Cards";
 import { Crumb, PillLink } from "../components/Common";
 import { Grid } from "../components/Grid";
 import { Arrow } from "../components/Icons";
-import { ServingStepper, ShareButton, ShoppingButton } from "../components/RecipeActions";
+import { KeepAwake, ServingStepper, ShareButton, ShoppingButton } from "../components/RecipeActions";
 import { Slot } from "../components/Slot";
 import { INGREDIENT_IMAGES } from "../data/recipes";
 import { CUISINES, RECIPES, findPost, photoFirst } from "../lib/catalog";
 import { dayNumber, today } from "../lib/daily";
 import { canScale, scaleAmount, scaleIngredients, servingOptions } from "../lib/servings";
+import { shareUrl } from "../lib/site";
 import type { Recipe, Step } from "../types";
 
 const Steps = ({ steps }: { steps: Step[] }) => (
@@ -52,7 +53,7 @@ export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch
           <div className="title">
             <div className="with-action">
               <Crumb to={r.cuisine}>{CUISINES[r.cuisine]}</Crumb>
-              <ShareButton recipe={r} />
+              <ShareButton title={`${r.name} 레시피`} url={shareUrl(r.id)} />
             </div>
             <div>
               <h1>{r.name}</h1>
@@ -110,7 +111,10 @@ export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch
         </div>
 
         <div className="method">
-          <h2>만드는 법</h2>
+          <div className="with-action">
+            <h2>만드는 법</h2>
+            <KeepAwake />
+          </div>
           <Steps steps={r.steps} />
           {r.more && (
             <>

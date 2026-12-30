@@ -1,14 +1,16 @@
 import { useRef } from "react";
+import { Dice } from "./Dice";
 import { Icon } from "./Icons";
 
 interface Props {
   tab?: "recipes" | "blog";
   query: string;
   onSearch: (value: string) => void;
+  onDice: () => void;
   onCalendar: () => void;
 }
 
-export function Header({ tab, query, onSearch, onCalendar }: Props) {
+export function Header({ tab, query, onSearch, onDice, onCalendar }: Props) {
   const input = useRef<HTMLInputElement>(null);
   return (
     <header className="header">
@@ -45,7 +47,10 @@ export function Header({ tab, query, onSearch, onCalendar }: Props) {
             placeholder="검색"
           />
         </form>
-        <button className="calendar-button" type="button" aria-label="제철 음식 달력 열기" aria-haspopup="dialog" onClick={onCalendar}>
+        <button className="icon-button" type="button" aria-label="아무 메뉴나 골라 보기" aria-haspopup="dialog" title="아무거나 골라 줘" onClick={onDice}>
+          <Dice />
+        </button>
+        <button className="icon-button calendar-button" type="button" aria-label="제철 음식 달력 열기" aria-haspopup="dialog" onClick={onCalendar}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
             <path d="M3.5 10H20.5M8 2.750V6.500M16 2.750V6.500" />

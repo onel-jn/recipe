@@ -2,9 +2,11 @@ import { RecipeCard } from "../components/Cards";
 import { Crumb } from "../components/Common";
 import { Grid } from "../components/Grid";
 import { PostBlock } from "../components/PostBlock";
+import { ShareButton } from "../components/RecipeActions";
 import { Slot } from "../components/Slot";
 import { POSTS } from "../data/posts";
 import { findRecipe, photoFirst } from "../lib/catalog";
+import { postUrl } from "../lib/site";
 import type { Post } from "../types";
 
 const jump = (id: string) => {
@@ -25,7 +27,10 @@ export function PostDetail({ post }: { post: Post }) {
             <Slot name="대표" src={post.image} />
           </div>
           <div className="title">
-            <Crumb to="blog">블로그</Crumb>
+            <div className="with-action">
+              <Crumb to="blog">블로그</Crumb>
+              <ShareButton title={post.title} url={postUrl(post.id)} />
+            </div>
             <div>
               <p className="category">{post.category}</p>
               <h1>{post.title}</h1>

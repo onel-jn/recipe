@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CalendarDialog } from "./components/CalendarDialog";
+import { RandomDialog } from "./components/RandomDialog";
 import { Header } from "./components/Header";
 import { CUISINES, findPost, findRecipe, isCuisine } from "./lib/catalog";
 import { go, useRoute } from "./lib/route";
-import { SITE, shareUrl } from "./lib/site";
+import { SITE, postUrl, shareUrl } from "./lib/site";
 import { BlogList } from "./pages/BlogList";
 import { Home } from "./pages/Home";
 import { Pantry } from "./pages/Pantry";
@@ -33,6 +34,8 @@ export function App() {
   const route = useRoute();
   const [query, setQuery] = useState(() => (location.hash === "#search" ? store.get() : ""));
   const [calendar, setCalendar] = useState(false);
+  const [dice, setDice] = useState(false);
+  useLayoutEffect(() => setDice(false), [route]);
 
   const recipe = findRecipe(route);
   const post = findPost(route);
@@ -74,8 +77,8 @@ export function App() {
     document.title = pageName ? `${pageName} | Recipe` : "Recipe | 집밥 레시피와 제철 요리 노트";
   }, [pageName]);
   useEffect(() => {
-    document.querySelector('link[rel="canonical"]')?.setAttribute("href", recipe ? shareUrl(recipe.id) : SITE);
-  }, [recipe]);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", recipe ? shareUrl(recipe.id) : post ? postUrl(post.id) : SITE);
+  }, [recipe, post]);
 
   const search = (value: string) => {
     setQuery(value);
@@ -108,8 +111,9 @@ export function App() {
 
   return (
     <>
-      <Header tab={tab} query={shown} onSearch={search} onCalendar={() => setCalendar(true)} />
+      <Header tab={tab} query={shown} onSearch={search} onDice={() => setDice(true)} onCalendar={() => setCalendar(true)} />
       <main key={route}>{page}</main>
+      {dice && <RandomDialog except={recipe?.id} onClose={() => setDice(false)} />}
       {calendar && <CalendarDialog onClose={() => setCalendar(false)} />}
     </>
   );

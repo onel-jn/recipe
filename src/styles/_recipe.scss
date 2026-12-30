@@ -54,7 +54,7 @@
 
 // 제목 오른쪽에 놓는 작은 버튼
 .with-action { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.recipe .action {
+.recipe .action, .post .action {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -68,7 +68,8 @@
   line-height: 1;
   white-space: nowrap;
   svg { width: 18px; height: 18px; flex: none; }
-  &:hover { background: var(--ink); color: var(--paper); }
+  &[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  @media (hover: hover) { &:hover { background: var(--ink); color: var(--paper); } }
 }
 
 // 분량 조절
