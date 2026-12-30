@@ -472,6 +472,13 @@ export const INGREDIENT_IMAGES: Record<string, string> = {
   "식용유": "images/ingredients/olive-oil.jpg",
   "닭": "images/ingredients/chicken.jpg",
   "전복": "images/ingredients/abalone.jpg",
+  "문어": "images/ingredients/octopus.jpg",
+  "가쓰오부시": "images/ingredients/bonito-flakes.jpg",
+  "튀김가루": "images/ingredients/frying-mix.jpg",
+  "옥수수콘": "images/ingredients/sweet-corn.jpg",
+  "스위트콘": "images/ingredients/sweet-corn.jpg",
+  "소고기 채끝": "images/ingredients/striploin.jpg",
+  "포트와인": "images/ingredients/port-wine.jpg",
   "새우": "images/ingredients/shrimp.jpg",
   "베이컨": "images/ingredients/bacon.jpg",
   "페투치네면": "images/ingredients/fettuccine.jpg",
@@ -482,4 +489,4 @@ export const INGREDIENT_IMAGES: Record<string, string> = {
 };
 
 // 다른 이름으로 검색해도 찾을 수 있게 합니다. 검색어: 레시피에 쓴 이름
-export const SAME_WORDS: Record<string, string> = { "계란": "달걀", "쇠고기": "소고기", "리소토": "리조또", "가리비": "관자", "야채": "채소", "올리브오일": "올리브유", "소시지": "소세지", "케찹": "케첩", "참이슬": "소주", "닭고기": "닭", "노른자": "달걀노른자", "파마산": "그라나파다노" };
+export const SAME_WORDS: Record<string, string> = { "계란": "달걀", "쇠고기": "소고기", "리소토": "리조또", "가리비": "관자", "야채": "채소", "올리브오일": "올리브유", "소시지": "소세지", "케찹": "케첩", "채끝살": "채끝", "스카모짜": "스카모르짜", "가츠오부시": "가쓰오부시", "참이슬": "소주", "닭고기": "닭", "노른자": "달걀노른자", "파마산": "그라나파다노" };
