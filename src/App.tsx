@@ -3,6 +3,7 @@ import { CalendarDialog } from "./components/CalendarDialog";
 import { Header } from "./components/Header";
 import { CUISINES, findPost, findRecipe, isCuisine } from "./lib/catalog";
 import { go, useRoute } from "./lib/route";
+import { SITE, shareUrl } from "./lib/site";
 import { BlogList } from "./pages/BlogList";
 import { Home } from "./pages/Home";
 import { PostDetail } from "./pages/PostDetail";
@@ -71,6 +72,9 @@ export function App() {
   useEffect(() => {
     document.title = pageName ? `${pageName} | Recipe` : "Recipe | 집밥 레시피와 제철 요리 노트";
   }, [pageName]);
+  useEffect(() => {
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", recipe ? shareUrl(recipe.id) : SITE);
+  }, [recipe]);
 
   const search = (value: string) => {
     setQuery(value);

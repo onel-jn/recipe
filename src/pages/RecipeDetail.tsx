@@ -2,6 +2,7 @@ import { RecipeCard } from "../components/Cards";
 import { Crumb, PillLink } from "../components/Common";
 import { Grid } from "../components/Grid";
 import { Arrow } from "../components/Icons";
+import { ShareButton, ShoppingButton } from "../components/RecipeActions";
 import { Slot } from "../components/Slot";
 import { INGREDIENT_IMAGES } from "../data/recipes";
 import { CUISINES, RECIPES, findPost, photoFirst } from "../lib/catalog";
@@ -43,7 +44,10 @@ export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch
 
         <div className="recipe-head">
           <div className="title">
-            <Crumb to={r.cuisine}>{CUISINES[r.cuisine]}</Crumb>
+            <div className="with-action">
+              <Crumb to={r.cuisine}>{CUISINES[r.cuisine]}</Crumb>
+              <ShareButton recipe={r} />
+            </div>
             <div>
               <h1>{r.name}</h1>
               {r.full && <p className="full">{r.full}</p>}
@@ -75,7 +79,10 @@ export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch
         </div>
 
         <div className="ingredients">
-          <h2>재료</h2>
+          <div className="with-action">
+            <h2>재료</h2>
+            <ShoppingButton recipe={r} />
+          </div>
           {groups.map((g) => (
             <div key={g}>
               {g && <h3>{g}</h3>}

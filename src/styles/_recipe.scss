@@ -52,10 +52,30 @@
   }
 }
 
+// 제목 오른쪽에 놓는 작은 버튼
+.with-action { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.recipe .action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+  min-height: 40px;
+  padding: 0 16px 0 13px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  svg { width: 18px; height: 18px; flex: none; }
+  &:hover { background: var(--ink); color: var(--paper); }
+}
+
 .ingredients, .method {
   padding: var(--pad);
   border-bottom: $line;
   h2 { margin-bottom: 28px; font-size: clamp(22px, 1.9vw, 30px); }
+  .with-action { margin-bottom: 28px; h2 { margin-bottom: 0; } }
 }
 
 .ingredients {
