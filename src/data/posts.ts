@@ -273,7 +273,7 @@ export const POSTS: Post[] = [
     id: "korean-dessert", category: "디저트", image: "",
     title: "약과부터 수정과까지, 알고 먹으면 더 맛있는 한식 디저트",
     intro: "약과는 왜 '약'이라는 이름이 붙었을까요? 카페에서도 자주 보이는 우리 과자와 음료를 종류별로 정리했습니다.",
-    recipes: ["bellflower-jeonggwa", "tteok-sudan"],
+    recipes: ["honey-tangerine", "bellflower-jeonggwa", "tteok-sudan"],
     sections: [
       ["약과의 '약'은 꿀이다",
         "옛사람들은 꿀을 약처럼 귀하게 여겨, 꿀이 들어간 음식에 '약' 자를 붙였습니다. 약과와 약밥이 모두 그래요. '과'는 과일을 뜻합니다. 곡물로 과일을 본떠 만든 과자라는 이야기가 전해집니다."],

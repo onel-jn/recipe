@@ -30,6 +30,17 @@ export const RECIPES: Recipe[] = [
   },
 
   {
+    id: "honey-tangerine", name: "꿀귤찜", cuisine: "korean", kind: "간식, 찜", image: "images/honey-tangerine.jpg", post: "korean-dessert",
+    aliases: ["귤찜", "꿀귤", "구운 귤", "감기"],
+    intro: "감기에 걸릴 때마다 엄마가 해 주던 겨울 간식입니다. 따뜻하게 쪄 낸 귤에 꿀이 스며들어 몸도 마음도 데워 줘요.",
+    tip: "바닥에 고인 꿀귤물까지 꼭 마시세요. 귤즙과 꿀이 모두 여기에 모입니다.",
+    spec: [["조리법", "감싸서 찌기"], ["계절", "겨울"]],
+    ingredients: [["귤", ""], ["꿀", ""], ["은박지", "귤을 감쌀 크기"]],
+    steps: [["귤을 씻고, 꼭지가 있는 윗부분을 뚜껑처럼 잘라 냅니다.", "images/steps/honey-tangerine-1.jpg"], ["귤 조각이 모이는 가운데 틈에 꿀을 짜 넣습니다.", "images/steps/honey-tangerine-2.jpg"], ["잘라 낸 뚜껑을 덮고 은박지로 감싸 찜기에 올려 찝니다.", "images/steps/honey-tangerine-3.jpg"], ["김이 매우 뜨거우니 조심해서 은박지를 벌립니다.", "images/steps/honey-tangerine-4.jpg"], ["껍질을 벗겨 먹고, 고인 꿀귤물도 함께 마십니다.", "images/steps/honey-tangerine-5.jpg"]],
+    tips: [["은박지", "귤즙은 산도가 높아 은박지에 오래 닿지 않는 편이 좋아요. 종이 호일로 먼저 감싸고 은박지로 한 번 더 싸거나, 작은 그릇에 담아 찌세요."], ["주의", "꿀이 들어가니 돌이 지나지 않은 아기에게는 먹이지 마세요."]]
+  },
+
+  {
     id: "bossam", name: "보쌈", cuisine: "korean", kind: "수육", image: "images/bossam.jpg", post: "kimchi",
     aliases: ["수육", "보쌈소", "보쌈김치", "보쌈무"],
     intro: "된장과 향신 채소를 넣고 두 번 삶아 잡내를 없앤 돼지고기입니다. 꼬들꼬들하게 절인 무로 만든 보쌈소를 곁들여요.",
@@ -518,6 +529,7 @@ export const INGREDIENT_IMAGES: Record<string, string> = {
   "닭": "images/ingredients/chicken.jpg",
   "전복": "images/ingredients/abalone.jpg",
   "문어": "images/ingredients/octopus.jpg",
+  "귤": "images/ingredients/tangerine.jpg",
   "돼지고기": "images/ingredients/pork.jpg",
   "연어": "images/ingredients/salmon.jpg",
   "월계수잎": "images/ingredients/bay-leaf.jpg",
