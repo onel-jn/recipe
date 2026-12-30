@@ -45,7 +45,7 @@ export function Header({ tab, query, onSearch, onCalendar }: Props) {
             placeholder="검색"
           />
         </form>
-        <button className="calendar-button" type="button" aria-label="추천 달력 열기" aria-haspopup="dialog" onClick={onCalendar}>
+        <button className="calendar-button" type="button" aria-label="제철 음식 달력 열기" aria-haspopup="dialog" onClick={onCalendar}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
             <path d="M3.5 10H20.5M8 2.750V6.500M16 2.750V6.500" />

@@ -1,26 +1,31 @@
 import { useEffect, useRef, useState } from "react";
-import { WEEK, dayNumber, menuOf, today } from "../lib/daily";
-import { Icon } from "./Icons";
-import { Slot } from "./Slot";
+import { RECIPES } from "../data/recipes";
+import { SEASONS } from "../data/seasons";
+import { today } from "../lib/daily";
+import type { Season } from "../types";
+import { Arrow, Icon } from "./Icons";
 
+const GROUPS: [keyof Season, string][] = [
+  ["seafood", "해산물"],
+  ["vegetable", "채소"],
+  ["fruit", "과일"],
+];
+
+/** 그 재료를 쓰는 레시피 세 개까지. "버섯"은 새송이버섯처럼 이름 끝이 같은 재료도 찾는다 */
+const recipesWith = (ingredient?: string) =>
+  ingredient ? RECIPES.filter((r) => r.ingredients.some(([name]) => name === ingredient || (!name.includes(" ") && name.endsWith(ingredient)))).slice(0, 3) : [];
+
+/** 달마다 제철 재료와 그걸로 만들 수 있는 레시피를 보여 주는 달력 */
 export function CalendarDialog({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [month, setMonth] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
+  const [month, setMonth] = useState(today.getMonth());
 
   useEffect(() => {
-    const d = dialog.current!;
-    if (!d.open) d.showModal();
-    d.querySelector(".now")?.scrollIntoView({ block: "center" });
+    if (!dialog.current!.open) dialog.current!.showModal();
   }, []);
 
-  const y = month.getFullYear();
-  const m = month.getMonth();
-  const days = Array.from({ length: new Date(y, m + 1, 0).getDate() }, (_, i) => new Date(y, m, i + 1));
-  const before = month.getDay();
-  const after = (7 - ((before + days.length) % 7)) % 7;
-  const blanks = (count: number, name: string) => Array.from({ length: count }, (_, i) => <div key={`${name}-${i}`} className="blank" />);
-  const move = (by: number) => {
-    setMonth(new Date(y, m + by, 1));
+  const pick = (m: number) => {
+    setMonth((m + 12) % 12);
     dialog.current!.scrollTop = 0;
   };
 
@@ -35,38 +40,46 @@ export function CalendarDialog({ onClose }: { onClose: () => void }) {
       }}
     >
       <div className="calendar-head">
-        <h2 id="calendar-title">
-          {y}년 {m + 1}월
-        </h2>
-        <button type="button" aria-label="이전 달" onClick={() => move(-1)}>
+        <h2 id="calendar-title">{month + 1}월 제철 음식</h2>
+        <button type="button" aria-label="이전 달" onClick={() => pick(month - 1)}>
           <Icon name="prev" />
         </button>
-        <button type="button" aria-label="다음 달" onClick={() => move(1)}>
+        <button type="button" aria-label="다음 달" onClick={() => pick(month + 1)}>
           <Icon name="next" />
         </button>
         <button type="button" aria-label="달력 닫기" onClick={() => dialog.current!.close()}>
           <Icon name="close" />
         </button>
       </div>
-      <div className="days">
-        {WEEK.map((d) => (
-          <b key={d}>{d}</b>
+
+      <div className="months">
+        {SEASONS.map((_, m) => (
+          <button key={m} type="button" aria-pressed={m === month} onClick={() => pick(m)}>
+            {m + 1}월{m === today.getMonth() && <small>이번 달</small>}
+          </button>
         ))}
-        {blanks(before, "before")}
-        {days.map((date, i) => {
-          const menu = menuOf(date);
-          const now = dayNumber(date) === dayNumber(today);
-          const day = date.getDay();
-          return (
-            <a key={dayNumber(date)} href={`#${menu.id}`} className={now ? "now" : undefined} aria-current={now ? "date" : undefined}>
-              <i>{i + 1}</i>
-              <small>{WEEK[day]}</small>
-              <Slot name={menu.name} src={menu.image} bare />
-              <span>{menu.name}</span>
-            </a>
-          );
-        })}
-        {blanks(after, "after")}
+      </div>
+
+      <div className="season">
+        {GROUPS.map(([key, label]) => (
+          <section key={key}>
+            <h3>{label}</h3>
+            <ul>
+              {SEASONS[month][key].map(([name, dishes, ingredient]) => (
+                <li key={name}>
+                  <b>{name}</b>
+                  <p>{dishes}</p>
+                  {recipesWith(ingredient).map((r) => (
+                    <a key={r.id} href={`#${r.id}`}>
+                      {r.name}
+                      <Arrow />
+                    </a>
+                  ))}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
     </dialog>
   );

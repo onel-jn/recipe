@@ -44,3 +44,12 @@ export interface Post {
   recipes: string[];
   sections: Section[];
 }
+
+/** ["재료", "어울리는 요리", "레시피에 쓴 재료 이름"] */
+export type SeasonalFood = [name: string, dishes: string, ingredient?: string];
+
+export interface Season {
+  seafood: SeasonalFood[];
+  vegetable: SeasonalFood[];
+  fruit: SeasonalFood[];
+}
