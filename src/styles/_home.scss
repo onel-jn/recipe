@@ -7,7 +7,7 @@
   > a { border-right: $line; }
   > div { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 32px; padding: var(--pad); }
   .slot { height: clamp(420px, calc(100vh - var(--bar) - 60px), 780px); font-size: 16px; }
-  .say { margin-top: 22px; font-size: 18px; max-width: 26em; }
+  .say { margin-top: 16px; font-size: 17px; max-width: 28em; }
   @include tablet { .slot { height: clamp(380px, 56vw, 620px); } }
   @include mobile {
     grid-template-columns: minmax(0, 1fr);
@@ -37,7 +37,6 @@
     gap: 20px;
     padding: clamp(28px, 3.4vw, 56px) var(--pad) var(--pad);
     border-bottom: $edge;
-    h2 { font-size: clamp(28px, 2.8vw, 46px); }
     .pill span, .pill .arrow { background: var(--paper); color: var(--ink); }
   }
 
@@ -48,7 +47,7 @@
     gap: 48px;
     padding: var(--pad);
     border-right: $edge;
-    h3 { margin: 20px 0 14px; font-size: clamp(24px, 2.3vw, 38px); line-height: 1.28; }
+    h3 { margin: 20px 0 14px; font-size: clamp(21px, 1.9vw, 31px); line-height: 1.32; }
     p { max-width: 34em; font-size: 16px; line-height: 1.7; color: $dim; }
   }
   .tag { display: inline-block; border: 1px solid $dim; border-radius: 99px; padding: 4px 14px; font-size: 14px; }

@@ -12,7 +12,7 @@
     border-bottom: $line;
     @include mobile { grid-template-columns: minmax(0, 1fr); }
   }
-  h1 { font-size: clamp(34px, 4.2vw, 70px); line-height: 1.16; }
+  h1 { font-size: clamp(26px, 2.8vw, 46px); line-height: 1.26; }
   .category { color: var(--soft); margin-bottom: 12px; }
   .cover {
     border-right: $line;
@@ -42,14 +42,14 @@
 }
 
 .body {
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.8;
-  @include mobile { font-size: 16.5px; }
+  @include mobile { font-size: 16px; }
 
   .lead {
     padding: calc(var(--pad) * 1.4) var(--pad);
     border-bottom: $line;
-    font-size: clamp(19px, 1.7vw, 25px);
+    font-size: clamp(17px, 1.4vw, 21px);
     line-height: 1.6;
     font-weight: 600;
     letter-spacing: -.025em;
@@ -62,7 +62,7 @@
     padding: calc(var(--pad) * 1.5) var(--pad) 0;
     &:last-child { padding-bottom: calc(var(--pad) * 2); }
   }
-  h2 { font-size: clamp(25px, 2.4vw, 38px); margin-bottom: 8px; }
+  h2 { font-size: clamp(21px, 1.7vw, 28px); margin-bottom: 4px; }
 
   ul, .steps { border-bottom: $hair; }
   li { position: relative; padding: 11px 0 11px 34px; border-top: $hair; }

@@ -7,7 +7,7 @@
     justify-content: space-between;
     align-items: flex-end;
     gap: 20px 40px;
-    padding: clamp(36px, 6vw, 104px) var(--pad) var(--pad);
+    padding: clamp(32px, 4.4vw, 76px) var(--pad) var(--pad);
   }
   > .grid, > .post-rows, > .empty { border-top: $line; }
   .sub { padding: var(--gap) var(--pad) 20px; }
