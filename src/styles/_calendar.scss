@@ -1,0 +1,67 @@
+@use "tokens" as *;
+
+dialog {
+  width: min(1080px, calc(100vw - 48px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: $line;
+  background: var(--paper);
+  color: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+  &::backdrop { background: rgb(28 27 25 / .5); }
+  @include mobile { width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0; margin: 0; }
+}
+
+.calendar-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  background: var(--paper);
+  border-bottom: $line;
+  h2 { margin-right: auto; padding: 16px 24px; font-size: 26px; line-height: 32px; }
+  button { width: 64px; display: grid; place-items: center; border-left: $line; &:hover { background: var(--field); } }
+  svg { width: 22px; }
+  @include mobile { h2 { padding: 14px var(--pad); font-size: 22px; } button { width: 52px; } }
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  > b { padding: 10px; border-bottom: $line; font-size: 14px; font-weight: 500; color: var(--soft); }
+  > a {
+    border-right: $line;
+    border-bottom: $line;
+    padding: 8px 10px 10px;
+    font-size: 14px;
+    line-height: 1.35;
+    &.sat { border-right: 0; }
+    &.first:not(.sun) { box-shadow: -1px 0 0 var(--ink); }
+    &:hover { background: var(--field); }
+  }
+  i { display: inline-grid; place-items: center; height: 26px; min-width: 26px; margin-left: -5px; font-style: normal; font-weight: 600; }
+  small { display: none; }
+  .slot { aspect-ratio: 16 / 9; margin: 3px 0 7px; }
+  .now i { background: var(--ink); color: var(--paper); border-radius: 50%; }
+  .now > span { font-weight: 700; }
+
+  // 휴대폰에서는 날짜 목록으로
+  @include mobile {
+    display: block;
+    > b { display: none; }
+    > a {
+      display: grid;
+      grid-template-columns: 32px 28px 60px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      padding: 10px var(--pad);
+      border-right: 0;
+      font-size: 16px;
+      &.first:not(.sun) { box-shadow: none; }
+    }
+    small { display: block; color: var(--soft); }
+    i { margin: 0; height: 30px; min-width: 30px; }
+    .slot { aspect-ratio: 4 / 3; margin: 0; grid-area: 1 / 3; }
+  }
+}

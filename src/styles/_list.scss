@@ -1,0 +1,60 @@
+@use "tokens" as *;
+
+.list {
+  > header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px 40px;
+    padding: clamp(36px, 6vw, 104px) var(--pad) var(--pad);
+  }
+  > .grid, > .post-rows, > .empty { border-top: $line; }
+  .sub { padding: var(--gap) var(--pad) 20px; }
+  .empty { padding: var(--pad) var(--pad) 80px; border-bottom: $line; }
+}
+
+.tabs {
+  display: flex;
+  gap: clamp(20px, 3vw, 44px);
+  padding: 0 var(--pad);
+  overflow-x: auto;
+  scrollbar-width: none;
+  a {
+    padding: 12px 0 14px;
+    white-space: nowrap;
+    color: var(--soft);
+    &:hover { color: var(--ink); }
+    &[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -3px 0 var(--ink); }
+  }
+}
+
+.posts {
+  .slot { aspect-ratio: 4 / 3; }
+  h3 { margin: 4px 0 8px; }
+  .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    > * { border-right: 0; }
+  }
+}
+
+.post-rows > a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+  padding: 22px 0;
+  border-bottom: $line;
+  position: relative;
+  > * { padding: 0 var(--pad); }
+  small { color: var(--soft); line-height: 1.9; }
+  h3 { font-size: 20px; line-height: 1.35; letter-spacing: -.04em; }
+  p { font-size: 15px; color: var(--soft); line-height: 1.6; padding-right: calc(var(--pad) + 36px); }
+  .arrow { position: absolute; right: var(--pad); top: 25px; padding: 0; }
+  &:hover { background: var(--field); }
+  @include tablet {
+    grid-template-columns: 84px minmax(0, 1fr);
+    padding: 20px calc(var(--pad) + 30px) 20px var(--pad);
+    > * { padding: 0; }
+    p { grid-column: 2; padding: 4px 0 0; }
+  }
+}

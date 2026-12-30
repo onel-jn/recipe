@@ -1,0 +1,68 @@
+@use "tokens" as *;
+
+.today {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: $line;
+  > a { border-right: $line; }
+  > div { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 32px; padding: var(--pad); }
+  .slot { height: clamp(420px, calc(100vh - var(--bar) - 60px), 780px); font-size: 16px; }
+  .say { margin-top: 22px; font-size: 18px; max-width: 26em; }
+  @include tablet { .slot { height: clamp(380px, 56vw, 620px); } }
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    > a { border-right: 0; border-bottom: $line; }
+    > div { gap: 28px; }
+    .slot { height: auto; aspect-ratio: 1; }
+    .say { margin-top: 12px; font-size: 16px; }
+  }
+}
+
+.blog-dark {
+  $edge: 1px solid #56544e;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  margin-top: var(--gap);
+  background: var(--ink);
+  color: var(--paper);
+  .title-cell { border-right: $edge; }
+  .pill span, .pill .arrow { background: var(--paper); color: var(--ink); }
+  :focus-visible { outline-color: var(--paper); }
+
+  > div:last-child { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  > div:last-child > a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20px;
+    gap: 8px 14px;
+    align-content: start;
+    min-height: 128px;
+    padding: 20px clamp(14px, 1.5vw, 24px) 24px;
+    border-right: $edge;
+    border-bottom: $edge;
+    &:nth-child(3n) { border-right: 0; }
+    &:nth-last-child(-n + 3) { border-bottom: 0; }
+    &:hover { background: #2f2d2a; }
+    small { color: #b5b2a8; }
+    h3 { grid-area: 2 / 1; font-size: 19px; font-weight: 600; letter-spacing: -.04em; line-height: 1.35; }
+    .arrow { grid-area: 1 / 2; }
+  }
+
+  @include tablet {
+    > div:last-child { grid-template-columns: minmax(0, 1fr); }
+    > div:last-child > a {
+      min-height: 0;
+      grid-template-columns: 84px minmax(0, 1fr) 20px;
+      padding: 17px var(--pad);
+      border-right: 0;
+      &:nth-last-child(-n + 3) { border-bottom: $edge; }
+      &:last-child { border-bottom: 0; }
+      small { padding-top: 3px; }
+      h3 { grid-area: 1 / 2; font-size: 18px; }
+      .arrow { grid-area: 1 / 3; }
+    }
+  }
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    .title-cell { flex-direction: row; align-items: center; border-right: 0; border-bottom: $edge; padding: var(--pad); }
+  }
+}

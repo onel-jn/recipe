@@ -1,0 +1,114 @@
+import { RecipeCard } from "../components/Cards";
+import { Crumb, PillLink } from "../components/Common";
+import { Grid } from "../components/Grid";
+import { Arrow } from "../components/Icons";
+import { Slot } from "../components/Slot";
+import { INGREDIENT_IMAGES, RECIPES } from "../data/recipes";
+import { CUISINES, findPost } from "../lib/catalog";
+import { dayNumber, today } from "../lib/daily";
+import type { Recipe } from "../types";
+
+const Steps = ({ steps }: { steps: string[] }) => (
+  <ol>
+    {steps.map((s, i) => (
+      <li key={i}>
+        <span>{i + 1}</span>
+        <p>{s}</p>
+      </li>
+    ))}
+  </ol>
+);
+
+/** 같은 종류를 먼저, 날마다 순서를 바꿔 네 개 */
+function othersOf(recipe: Recipe) {
+  const same = RECIPES.filter((r) => r !== recipe && r.cuisine === recipe.cuisine);
+  const rest = RECIPES.filter((r) => r.cuisine !== recipe.cuisine);
+  const from = same.length ? dayNumber(today) % same.length : 0;
+  return [...same.slice(from), ...same.slice(0, from), ...rest].slice(0, 4);
+}
+
+export function RecipeDetail({ recipe: r, onSearch }: { recipe: Recipe; onSearch: (q: string) => void }) {
+  const post = findPost(r.post);
+  const groups = [...new Set(r.ingredients.map((i) => i[2] ?? ""))];
+  return (
+    <>
+      <article className="recipe">
+        <div className="recipe-photo">
+          <Slot name={r.name} src={r.image} />
+        </div>
+
+        <div className="recipe-head">
+          <div className="title">
+            <Crumb to={r.cuisine}>{CUISINES[r.cuisine]}</Crumb>
+            <div>
+              <h1>{r.name}</h1>
+              {r.full && <p className="full">{r.full}</p>}
+            </div>
+          </div>
+          <div className="intro">
+            <p>{r.intro}</p>
+            {r.tip && <p className="tip">{r.tip}</p>}
+          </div>
+          {r.spec && (
+            <dl className="spec">
+              {r.spec.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {post && (
+            <a className="related-post" href={`#${post.id}`}>
+              <span>
+                <small>함께 읽을 글</small>
+                {post.title}
+              </span>
+              <Arrow />
+            </a>
+          )}
+        </div>
+
+        <div className="ingredients">
+          <h2>재료</h2>
+          {groups.map((g) => (
+            <div key={g}>
+              {g && <h3>{g}</h3>}
+              <ul>
+                {r.ingredients.filter((i) => (i[2] ?? "") === g).map(([name, amount]) => (
+                  <li key={name}>
+                    <button type="button" title={`${name} 들어가는 메뉴 찾기`} onClick={() => onSearch(name)}>
+                      <Slot name={name} src={INGREDIENT_IMAGES[name]} />
+                      <b>{name}</b>
+                      <i>{amount}</i>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="method">
+          <h2>만드는 법</h2>
+          <Steps steps={r.steps} />
+          {r.more && (
+            <>
+              <h2>{r.more.title}</h2>
+              <Steps steps={r.more.steps} />
+            </>
+          )}
+        </div>
+      </article>
+
+      <section className="shelf">
+        <div className="band">
+          <h2>다른 메뉴</h2>
+          <PillLink to="recipes">모두 보기</PillLink>
+        </div>
+        <Grid>{othersOf(r).map((x) => <RecipeCard key={x.id} recipe={x} />)}</Grid>
+      </section>
+    </>
+  );
+}

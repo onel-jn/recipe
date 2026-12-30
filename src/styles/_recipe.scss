@@ -1,0 +1,87 @@
+@use "tokens" as *;
+
+.title {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: var(--pad);
+  @include mobile { gap: 22px; }
+}
+
+.recipe {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  @include mobile { grid-template-columns: minmax(0, 1fr); }
+}
+
+.recipe-photo {
+  position: relative;
+  min-height: clamp(420px, 46vw, 760px);
+  border-right: $line;
+  border-bottom: $line;
+  .slot { position: absolute; inset: 0; font-size: 16px; }
+  @include mobile { border-right: 0; min-height: 0; aspect-ratio: 1; }
+}
+
+.recipe-head {
+  display: flex;
+  flex-direction: column;
+  border-bottom: $line;
+  > * + * { border-top: $line; padding: 20px var(--pad); }
+  .title { flex: 1; }
+  h1 { font-size: clamp(38px, 4.6vw, 78px); }
+  .full { margin-top: 14px; font-size: 17px; color: var(--soft); max-width: 30em; }
+  .intro { font-size: 17px; }
+  .tip { margin-top: 8px; font-weight: 600; }
+  .spec {
+    padding-block: 6px;
+    div { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; }
+    div + div { border-top: $hair; }
+    dt { color: var(--soft); }
+    dd { font-weight: 600; text-align: right; }
+  }
+  .related-post {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-weight: 600;
+    small { display: block; color: var(--soft); font-weight: 400; }
+    &:hover { background: var(--field); }
+  }
+}
+
+.ingredients, .method {
+  padding: var(--pad);
+  border-bottom: $line;
+  h2 { margin-bottom: 28px; font-size: clamp(26px, 2.6vw, 42px); }
+}
+
+.ingredients {
+  border-right: $line;
+  @include mobile { border-right: 0; }
+  h3 { font-size: 19px; letter-spacing: -.04em; border-top: $hair; padding: 14px 0; }
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px clamp(10px, 1vw, 16px); margin-bottom: 36px; }
+  @include tablet { ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  button { display: block; width: 100%; text-align: left; font-size: 15px; line-height: 1.4; }
+  .slot { aspect-ratio: 1; margin-bottom: 8px; font-size: 13px; }
+  b { display: block; font-weight: 600; }
+  i { font-style: normal; color: var(--soft); font-size: 14px; }
+  button:hover b { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+.method {
+  li {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    border-top: $hair;
+    padding: 18px 0;
+    font-size: 18px;
+    line-height: 1.55;
+    &:first-child { border-color: var(--ink); }
+    > span { font-weight: 700; }
+    @include tablet { grid-template-columns: 36px minmax(0, 1fr); font-size: 17px; }
+  }
+  ol + h2 { margin-top: 56px; }
+}

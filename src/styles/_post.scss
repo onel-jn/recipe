@@ -1,0 +1,118 @@
+@use "tokens" as *;
+
+.post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  @include tablet { grid-template-columns: minmax(0, 1fr); }
+
+  > header {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: $line;
+    @include mobile { grid-template-columns: minmax(0, 1fr); }
+  }
+  h1 { font-size: clamp(34px, 4.2vw, 70px); line-height: 1.16; }
+  .category { color: var(--soft); margin-bottom: 12px; }
+  .cover {
+    border-right: $line;
+    .slot { height: clamp(380px, 42vw, 680px); }
+    @include mobile { border-right: 0; border-bottom: $line; .slot { height: auto; aspect-ratio: 4 / 3; } }
+  }
+}
+
+.toc {
+  border-right: $line;
+  padding: var(--pad);
+  > div { position: sticky; top: calc(var(--bar) + 28px); display: flex; flex-direction: column; align-items: flex-start; }
+  button {
+    padding: 8px 0;
+    line-height: 1.4;
+    color: var(--soft);
+    text-align: left;
+    &:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  }
+  @include tablet {
+    border-right: 0;
+    border-bottom: $line;
+    padding-block: 14px;
+    > div { position: static; flex-direction: row; flex-wrap: wrap; gap: 0 22px; }
+    button { padding: 10px 0; font-size: 15px; }
+  }
+}
+
+.body {
+  font-size: 18px;
+  line-height: 1.8;
+  @include mobile { font-size: 16.5px; }
+
+  .lead {
+    padding: calc(var(--pad) * 1.4) var(--pad);
+    border-bottom: $line;
+    font-size: clamp(19px, 1.7vw, 25px);
+    line-height: 1.6;
+    font-weight: 600;
+    letter-spacing: -.025em;
+  }
+  section {
+    scroll-margin-top: var(--bar);
+    display: grid;
+    grid-template-columns: minmax(0, 760px);
+    gap: 20px;
+    padding: calc(var(--pad) * 1.5) var(--pad) 0;
+    &:last-child { padding-bottom: calc(var(--pad) * 2); }
+  }
+  h2 { font-size: clamp(25px, 2.4vw, 38px); margin-bottom: 8px; }
+
+  ul, .steps { border-bottom: $hair; }
+  li { position: relative; padding: 11px 0 11px 34px; border-top: $hair; }
+  ul li::before { content: ""; position: absolute; left: 4px; top: 24px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+  .steps { counter-reset: n; li::before { counter-increment: n; content: counter(n); position: absolute; left: 0; font-weight: 700; } }
+
+  .key { background: var(--ink); color: var(--paper); padding: 20px 24px; line-height: 1.6; }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 0;
+    span { border: $line; border-radius: 99px; padding: 7px 18px; font-size: 16px; line-height: 1.5; }
+    span + span { margin-left: 24px; position: relative; }
+    span + span::before { content: ""; position: absolute; right: calc(100% + 1px); top: 50%; width: 24px; border-top: $line; }
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+      span { border-radius: 24px; }
+      span + span { margin-left: 0; }
+      span + span::before { right: auto; left: 24px; top: -19px; width: 0; height: 18px; border-top: 0; border-left: $line; }
+    }
+  }
+
+  table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.55; }
+  th, td { text-align: left; vertical-align: top; padding: 12px 18px 12px 0; border-bottom: $hair; font-weight: 400; }
+  th[scope="row"] { font-weight: 600; }
+  thead th { font-size: 15px; color: var(--soft); border-bottom: $line; padding-top: 0; }
+
+  // 좁은 화면에서는 줄마다 이름표를 붙여 세로로 푼다
+  @include mobile {
+    .stack {
+      thead { display: none; }
+      tr { display: block; border-top: $hair; padding: 12px 0; }
+      th, td { display: block; border: 0; padding: 2px 0; }
+      td { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; }
+      td::before { content: attr(data-label); color: var(--soft); font-size: 15px; }
+    }
+  }
+}
+
+.turn {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: var(--gap);
+  border-block: $line;
+  > * { padding: var(--pad); font-weight: 600; font-size: clamp(18px, 1.8vw, 26px); letter-spacing: -.03em; line-height: 1.35; }
+  > :first-child { border-right: $line; }
+  > :last-child { text-align: right; }
+  small { display: block; color: var(--soft); letter-spacing: 0; font-weight: 400; margin-bottom: 6px; }
+  a:hover { background: var(--field); }
+}
