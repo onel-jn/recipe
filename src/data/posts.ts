@@ -224,10 +224,10 @@ export const POSTS: Post[] = [
   },
 
   {
-    id: "kimchi", category: "한식", image: "",
+    id: "kimchi", category: "한식", image: "images/kimchi-jjigae.jpg",
     title: "김치가 맛있게 익는 동안 벌어지는 일",
     intro: "담근 날에는 풋풋하고, 며칠 지나면 새콤하고, 더 두면 깊어지는 김치. 항아리 안에서는 무슨 일이 일어나고 있을까요?",
-    recipes: ["bossam", "napa-kimchi", "nabak-kimchi"],
+    recipes: ["kimchi-jjigae", "bossam", "napa-kimchi", "nabak-kimchi"],
     sections: [
       ["김치는 두 번 만들어진다",
         "먼저 채소를 소금에 절이고, 양념을 더해 다시 익힙니다. 그냥 절여 두는 음식과 달리 이 두 번째 과정에서 유산균이 자라며 김치 특유의 맛이 생겨요."],

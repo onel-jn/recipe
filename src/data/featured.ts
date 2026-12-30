@@ -6,4 +6,5 @@
 // ─────────────────────────────────────────────────────────────
 export const FEATURED: Record<string, string> = {
   "2026-12-30": "honey-cod",
+  "2026-12-31": "kimchi-jjigae",
 };

@@ -19,6 +19,17 @@ import type { Recipe } from "../types";
 // ─────────────────────────────────────────────────────────────
 export const RECIPES: Recipe[] = [
   {
+    id: "kimchi-jjigae", name: "김치찌개", cuisine: "korean", kind: "찌개", image: "images/kimchi-jjigae.jpg", post: "kimchi",
+    aliases: ["김치찌게", "돼지고기 김치찌개"],
+    intro: "돼지고기와 양파, 김치를 충분히 구운 다음 육수를 부어 오래 끓입니다. 구울 때 나는 고소한 향이 국물에 그대로 배어요.",
+    tip: "고깃집에서 구운 김치 냄새가 날 때까지 굽는 것이 핵심입니다. 그때 육수를 부으세요.",
+    spec: [["조리법", "구운 뒤 오래 끓이기"], ["육수", "황태육수 또는 코인육수"]],
+    ingredients: [["돼지고기", ""], ["김치", ""], ["양파", ""], ["올리브유", ""], ["황태육수", "또는 물에 코인육수 2개"], ["두부", ""], ["대파", ""]],
+    steps: [["돼지고기를 한입 크기로 썹니다.", "images/steps/kimchi-jjigae-1.jpg"], "냄비에 올리브유를 두르고 돼지고기를 굽습니다.", ["양파를 넣어 함께 굽다가 김치도 넣고, 고깃집 구운 김치 냄새가 날 때까지 굽습니다.", "images/steps/kimchi-jjigae-2.jpg"], "황태육수를 붓습니다. 육수가 없으면 물을 붓고 코인육수 2개를 넣습니다.", "국물 맛이 깊어지도록 오래 끓입니다.", ["마지막에 대파를 썰어 넣습니다.", "images/steps/kimchi-jjigae-3.jpg"], ["두부를 큼직하게 썰어 넣고 한소끔 더 끓입니다.", "images/kimchi-jjigae.jpg"]],
+    tips: [["육수", "황태를 직접 우리면 국물이 시원해집니다. 바쁜 날에는 코인육수로도 충분해요."], ["두부와 대파", "처음부터 넣으면 부서지고 향이 날아가니 마지막에 넣으세요."]]
+  },
+
+  {
     id: "bossam", name: "보쌈", cuisine: "korean", kind: "수육", image: "images/bossam.jpg", post: "kimchi",
     aliases: ["수육", "보쌈소", "보쌈김치", "보쌈무"],
     intro: "된장과 향신 채소를 넣고 두 번 삶아 잡내를 없앤 돼지고기입니다. 꼬들꼬들하게 절인 무로 만든 보쌈소를 곁들여요.",
@@ -496,6 +507,7 @@ export const INGREDIENT_IMAGES: Record<string, string> = {
   "닭": "images/ingredients/chicken.jpg",
   "전복": "images/ingredients/abalone.jpg",
   "문어": "images/ingredients/octopus.jpg",
+  "돼지고기": "images/ingredients/pork.jpg",
   "연어": "images/ingredients/salmon.jpg",
   "월계수잎": "images/ingredients/bay-leaf.jpg",
   "된장": "images/ingredients/doenjang.jpg",
