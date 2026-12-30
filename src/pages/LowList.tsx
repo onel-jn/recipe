@@ -1,6 +1,7 @@
 import { RecipeCard } from "../components/Cards";
 import { Grid } from "../components/Grid";
 import { CUISINES, LOW, LOW_NAME, LOW_RECIPES, cuisineKeys } from "../lib/catalog";
+import { LOW_SOURCE } from "../data/low";
 import type { Cuisine, Recipe } from "../types";
 
 const TIPS: [title: string, text: string][] = [
@@ -47,7 +48,9 @@ export function LowList({ cuisine }: { cuisine?: Cuisine }) {
           ))}
         </dl>
         <p>
-          참고:{" "}
+          메뉴와 영양 수치 참고: {LOW_SOURCE}
+          <br />
+          조리 요령 참고:{" "}
           <a href="https://www.amc.seoul.kr/asan/mobile/healthinfo/mealtherapy/mealTherapyDetail.do?mtId=95" target="_blank" rel="noreferrer">
             서울아산병원 저칼륨식 안내
           </a>

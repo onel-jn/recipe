@@ -15,6 +15,8 @@ export interface Recipe {
   image: string;
   /** 저염저칼륨식 화면에도 나오는 메뉴. data/low.ts에 적으면 저절로 붙는다 */
   low?: boolean;
+  /** 메뉴와 영양 수치를 참고한 책 */
+  source?: string;
   /** 1인분에 든 양 [열량 kcal, 단백질 g, 나트륨 mg, 칼륨 mg, 인 mg]. 모르는 값은 null */
   nutrition?: [kcal: number | null, protein: number | null, sodium: number | null, potassium: number | null, phosphorus: number | null];
   intro: string;
