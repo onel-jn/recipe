@@ -119,7 +119,7 @@ export const RECIPES: Recipe[] = [
   },
 
   {
-    id: "honey-cod", name: "꿀대구", full: "토마토소스와 아이올리를 곁들인 꿀대구", cuisine: "western", kind: "생선 메인", image: "", post: "seafood-guide",
+    id: "honey-cod", name: "꿀대구", full: "토마토소스와 아이올리를 곁들인 꿀대구", cuisine: "western", kind: "생선 메인", image: "images/honey-cod.jpg", post: "seafood-guide",
     aliases: ["Honey Cod", "허니 대구"],
     intro: "노릇하게 구운 대구에 꿀을 입히고 토마토소스와 아이올리를 곁들입니다. 꿀의 달콤함, 토마토의 산미, 아이올리의 고소함이 어우러져요.",
     tip: "토마토소스를 접시에 먼저 깔고, 대구를 올린 다음 아이올리를 마지막에 얹으세요.",

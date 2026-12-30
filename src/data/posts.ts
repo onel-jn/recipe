@@ -243,7 +243,7 @@ export const POSTS: Post[] = [
   },
 
   {
-    id: "seafood-guide", category: "조리 과학", image: "",
+    id: "seafood-guide", category: "조리 과학", image: "images/honey-cod.jpg",
     title: "생선이 자꾸 부서지나요? 해산물 익히는 법",
     intro: "생선은 고기보다 훨씬 빨리 익습니다. 조금만 지나쳐도 부서지고 마르죠. 종류마다 알맞은 불과 시간을 알아 두면 실패가 줄어요.",
     recipes: ["halibut-papillote", "honey-cod"],
