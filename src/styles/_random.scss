@@ -30,6 +30,8 @@ dialog.random {
     h3 { font-size: 24px; }
     p { margin-top: 2px; font-size: 15px; color: var(--soft); }
     &.rolling h3 { color: var(--soft); }
+    // 사진이 없으면 이름이 한 줄이든 두 줄이든 창 높이가 같게 한다
+    &.no-photo { display: flex; flex-direction: column; justify-content: center; min-height: 150px; border-top: 0; }
   }
   .random-foot {
     display: grid;

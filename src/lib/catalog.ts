@@ -15,6 +15,8 @@ export const inCuisine = (c: Cuisine) => RECIPES.filter((r) => r.cuisine === c);
 export const LOW = "low";
 export const LOW_NAME = "저염저칼륨식";
 export const LOW_RECIPES = RECIPES.filter((r) => r.low);
+/** 메인, 주사위, 달력에서 추천하는 메뉴. 저염저칼륨식은 따로 화면이 있어 뺀다 */
+export const HOME_RECIPES = RECIPES.filter((r) => !r.low);
 export const isLow = (key: string) => key === LOW || (key.startsWith(`${LOW}-`) && isCuisine(key.slice(LOW.length + 1)));
 export const findRecipe = (id?: string) => RECIPES.find((r) => r.id === id);
 export const findPost = (id?: string) => POSTS.find((p) => p.id === id);

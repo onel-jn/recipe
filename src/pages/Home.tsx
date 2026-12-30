@@ -3,7 +3,7 @@ import { RecipeCard } from "../components/Cards";
 import { PantryLink, PillLink, TitleCell } from "../components/Common";
 import { Grid } from "../components/Grid";
 import { Slot } from "../components/Slot";
-import { CUISINES, cuisineKeys, inCuisine } from "../lib/catalog";
+import { CUISINES, cuisineKeys } from "../lib/catalog";
 import { WEEK, menuOf, picksOf, today } from "../lib/daily";
 
 export function Home() {
@@ -28,10 +28,10 @@ export function Home() {
 
       <PantryLink />
 
-      {cuisineKeys.filter((c) => inCuisine(c).length > 0).map((c) => (
+      {cuisineKeys.map((c) => [c, picksOf(c, today, 7)] as const).filter(([, picks]) => picks.length > 0).map(([c, picks]) => (
         <section className="shelf" key={c}>
           <Grid className="by-cuisine">
-            {[<TitleCell key={c} title={CUISINES[c]} to={c} />, ...picksOf(c, today, 7).map((r) => <RecipeCard key={r.id} recipe={r} />)]}
+            {[<TitleCell key={c} title={CUISINES[c]} to={c} />, ...picks.map((r) => <RecipeCard key={r.id} recipe={r} />)]}
           </Grid>
         </section>
       ))}

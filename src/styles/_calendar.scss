@@ -51,6 +51,8 @@ dialog {
   }
 }
 
+.season-note { padding: 12px 24px; border-bottom: $line; font-size: 15px; color: var(--soft); @include mobile { padding: 12px var(--pad); } }
+
 .season {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

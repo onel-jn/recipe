@@ -116,8 +116,8 @@ export function App() {
     <>
       <Header tab={tab} query={shown} onSearch={search} onDice={() => setDice(true)} onCalendar={() => setCalendar(true)} />
       <main key={route}>{page}</main>
-      {dice && <RandomDialog except={recipe?.id} onClose={() => setDice(false)} />}
-      {calendar && <CalendarDialog onClose={() => setCalendar(false)} />}
+      {dice && <RandomDialog low={tab === "low"} except={recipe?.id} onClose={() => setDice(false)} />}
+      {calendar && <CalendarDialog low={tab === "low"} onClose={() => setCalendar(false)} />}
     </>
   );
 }
