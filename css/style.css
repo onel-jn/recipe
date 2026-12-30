@@ -1,0 +1,184 @@
+@font-face{font-family:Galmuri;src:url(../fonts/Galmuri11-Bold.woff2) format("woff2");font-display:swap}
+
+/* 색을 바꾸려면 여기만 고치면 됩니다 */
+:root{
+  --paper:#fff;      /* 바탕 */
+  --ink:#000;        /* 글자, 굵은 선 */
+  --soft:#5c5f5e;    /* 보조 글자 */
+  --tile:#eceeed;    /* 사진 바탕 */
+  --line:#c9cccb;    /* 얇은 선 */
+  --chili:#d42a1c;   /* 오늘 표시 */
+  --gap:clamp(18px,4vw,56px);
+}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit}
+img{display:block;width:100%}
+button,input{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--chili);outline-offset:3px}
+main:focus{outline:0}
+.pixel,h1,h2{font-family:Galmuri,"Pretendard Variable",sans-serif;font-weight:400;line-height:1.2}
+h2{font-size:36px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* 머리 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 var(--gap);height:64px;border-bottom:1px solid var(--ink)}
+.logo{font-family:Galmuri,sans-serif;font-size:16px;text-decoration:none;border:1.5px solid;border-radius:99px;padding:5px 14px;white-space:nowrap}
+.top nav{display:flex;gap:clamp(0px,1.5vw,20px)}
+.top nav a{padding:10px 8px;text-decoration:none;white-space:nowrap}
+.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+
+/* 검색 */
+.find{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-bottom:4px solid var(--ink)}
+.find-left{padding:clamp(32px,5vw,72px) var(--gap);align-self:center}
+.find h1{font-size:clamp(36px,6.2vw,84px);line-height:1.12}
+#form{display:flex;margin-top:32px;border:3px solid var(--ink);max-width:620px}
+#q{flex:1;height:58px;border:0;padding:0 16px;font-size:18px;background:none;-webkit-appearance:none;appearance:none}
+#q:focus{outline:0}
+#form:focus-within{outline:3px solid var(--chili);outline-offset:2px}
+#q::placeholder{color:var(--soft);opacity:1}
+#form button{border:0;background:var(--ink);color:var(--paper);padding:0 26px;font-family:Galmuri,sans-serif;font-size:18px;white-space:nowrap}
+.hint{margin-top:12px;font-size:15px;color:var(--soft)}
+.today{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--tile);text-decoration:none;overflow:hidden}
+.today img{width:min(100%,520px);aspect-ratio:1;object-fit:cover;margin:auto;padding:20px 20px 0}
+.today div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 20px;padding:12px 24px 20px}
+.today strong{font:400 28px/1.2 Galmuri,sans-serif}
+.today span{font-size:15px}
+body:not([data-view=home]) .find{display:block;border-bottom:1px solid var(--ink)}
+body:not([data-view=home]) :is(.today,.find h1){display:none}
+body:not([data-view=home]) .find-left{padding-block:16px}
+body:not([data-view=home]) #form{margin:0}
+body:not([data-view=home]) .hint{display:none}
+body[data-view=search] .hint{display:block!important}
+
+main{display:block;padding:0 var(--gap)}
+
+/* 재료로 찾기 */
+.shelf-ing{padding:40px 0 48px}
+.shelf-ing h2{font-size:24px;margin-bottom:20px}
+.ings{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
+.ings a{display:block;text-align:center;text-decoration:none;font-size:15px}
+.ings img{max-width:92px;margin:0 auto 4px;transition:transform .18s}
+.ings a:hover img{transform:rotate(-6deg) scale(1.08)}
+.ings a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* 종류별 진열 */
+.shelf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr);gap:28px;border-top:4px solid var(--ink);padding:24px 0 56px}
+.shelf h2{font-size:48px}
+.shelf-head p{color:var(--soft);font-size:15px;margin:8px 0 12px}
+.shelf-head a,.more{display:inline-block;padding:8px 0;text-underline-offset:5px}
+.goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}
+.goods.wide{grid-template-columns:repeat(4,minmax(0,1fr))}
+.good{display:block;text-decoration:none}
+.good .pic{background:var(--tile);overflow:hidden;aspect-ratio:1}
+.good .pic img{height:100%;object-fit:cover;transition:transform .25s}
+.good:hover .pic img{transform:scale(1.05)}
+.good h3{font:400 20px/1.35 Galmuri,sans-serif;margin-top:14px}
+.good:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.good p{font-size:15px;color:var(--soft);margin-top:2px}
+.good mark{background:none;color:var(--ink);font-weight:700}
+.blank{display:grid;place-items:center;height:100%;padding:16px;text-align:center;font:400 24px/1.3 Galmuri,sans-serif}
+
+/* 달력 */
+.month{border-top:4px solid var(--ink);padding:24px 0 64px}
+.month-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.month-head h2{margin-right:auto}
+.month-head button{width:48px;height:48px;border:1.5px solid var(--ink);background:var(--paper);display:grid;place-items:center}
+.month-head button:hover{background:var(--ink);color:var(--paper)}
+.month-head svg{width:20px}
+.month>p{color:var(--soft);margin-bottom:20px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px 8px;text-align:center}
+.cal b{font-size:14px;font-weight:600;padding-bottom:4px;border-bottom:1px solid var(--ink)}
+.cal a{display:block;text-decoration:none;font-size:14px;line-height:1.35}
+.cal a i{display:inline-block;font:400 16px/28px Galmuri,sans-serif;min-width:32px;padding:0 5px}
+.cal img{max-width:104px;margin:0 auto 4px;transition:transform .18s}
+.cal a:hover img{transform:scale(1.1)}
+.cal a:hover span{text-decoration:underline;text-underline-offset:3px}
+.cal .now i{background:var(--chili);color:#fff}
+.cal .now{font-weight:700}
+
+/* 목록, 검색 결과 */
+.list{padding:36px 0 72px}
+.list h2{margin-bottom:6px}
+.list>p{color:var(--soft);margin-bottom:28px}
+.none{border-top:4px solid var(--ink);padding-top:24px}
+.none h3{font-size:18px;margin-bottom:16px}
+
+/* 레시피 */
+.recipe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-areas:"head ing" "spec spec" "photo steps";gap:40px clamp(24px,5vw,72px);padding:48px 0 72px}
+.r-head{grid-area:head}
+.r-head h1{font-size:clamp(40px,6vw,78px);line-height:1.12}
+.r-head p{margin-top:24px;font-size:18px;max-width:30em}
+.r-head a{display:inline-block;margin-bottom:12px;padding:6px 0;text-underline-offset:5px}
+.r-ing{grid-area:ing}
+.r-ing h2,.r-steps h2{font-size:24px;margin-bottom:18px}
+.scatter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 12px}
+.scatter a{display:block;text-align:center;text-decoration:none;line-height:1.35;font-size:15px}
+.scatter img{width:112px;max-width:92%;margin:0 auto 6px;transition:transform .18s}
+.scatter a:hover img{transform:rotate(-6deg) scale(1.06)}
+.scatter a:hover b{text-decoration:underline;text-underline-offset:4px}
+.scatter b{display:block;font-weight:600}
+.scatter li:nth-child(4n+2){transform:translateY(20px)}
+.scatter li:nth-child(4n+3){transform:translateY(-8px)}
+.scatter li:nth-child(4n+4){transform:translateY(12px)}
+.scatter li:nth-child(3n+1) img{width:128px}
+.r-ing .tip{margin-top:36px;font-size:15px;color:var(--soft)}
+.spec{grid-area:spec;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px solid var(--ink);border-bottom:1px solid var(--ink)}
+.spec div{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.spec div+div{border-left:1px solid var(--ink)}
+.spec svg{width:34px;height:34px;flex:none}
+.spec dt{font-size:14px;color:var(--soft);line-height:1.3}
+.spec dd{font-weight:650;line-height:1.35}
+.r-photo{grid-area:photo;background:var(--tile);align-self:start;aspect-ratio:1;display:grid;align-items:center;overflow:hidden}
+.r-photo img.real{height:100%;object-fit:cover}
+.r-steps{grid-area:steps}
+.r-steps ol{columns:2;column-gap:36px}
+.r-steps li{display:grid;grid-template-columns:40px minmax(0,1fr);break-inside:avoid;padding-bottom:30px;font-size:17px}
+.r-steps li>span{font:400 24px/1.1 Galmuri,sans-serif}
+.others{border-top:4px solid var(--ink);padding:24px 0 72px}
+.others h2{font-size:24px;margin-bottom:20px}
+
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;background:var(--ink);color:var(--paper);padding:32px var(--gap)}
+footer .pixel{font-size:24px}
+footer a{margin-left:auto;padding:10px 0;text-underline-offset:5px}
+
+@media(max-width:900px){
+  .find{grid-template-columns:minmax(0,1fr)}
+  .today{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;align-items:center}
+  .today img{padding:12px}
+  .today div{display:grid;justify-content:start}
+  .ings{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .shelf{grid-template-columns:minmax(0,1fr)}
+  .shelf-head{display:grid;grid-template-columns:1fr auto;align-items:end}
+  .shelf-head p{grid-row:2;margin:4px 0 0}
+  .shelf h2{font-size:36px}
+  .goods.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .recipe{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "photo" "spec" "ing" "steps";padding-top:28px;gap:32px}
+  .r-photo{aspect-ratio:1}
+}
+@media(max-width:600px){
+  .top{height:auto;flex-wrap:wrap;padding-block:12px 4px;gap:4px}
+  .top nav{width:100%;justify-content:space-between}
+  .top nav a:first-child{padding-left:0}
+  .top nav a:last-child{padding-right:0}
+  #form button{padding:0 18px}
+  .today strong{font-size:22px}
+  .goods,.goods.wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+  .shelf .good:first-child{grid-column:1/-1}
+  .shelf .good:first-child .pic{aspect-ratio:4/3}
+  .shelf .good:first-child .pic img{object-fit:contain}
+  .good h3{font-size:18px}
+  .cal{gap:10px 2px}
+  .cal a span{display:none}
+  .scatter{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .spec{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec div{padding:12px 10px;gap:10px}
+  .spec div:nth-child(3){border-left:0}
+  .spec div:nth-child(n+3){border-top:1px solid var(--ink)}
+  .r-steps ol{columns:1}
+  footer a{margin-left:0}
+}
