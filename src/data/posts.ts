@@ -161,7 +161,7 @@ export const POSTS: Post[] = [
     id: "salad-dressing", category: "기본기", image: "",
     title: "샐러드가 맛있어지는 드레싱의 원리",
     intro: "채소는 싱싱한데 샐러드가 어딘가 밋밋했다면 드레싱의 균형을 살펴볼 차례입니다. 오일과 식초가 만나는 원리만 알아도 맛이 달라져요.",
-    recipes: ["squid-arugula-salad"],
+    recipes: ["squid-arugula-salad", "potato-salad"],
     sections: [
       ["식사의 첫인상, 전채",
         "전채는 식욕을 돋우는 첫 접시입니다. 전채가 가벼우면 뒤에 오는 요리도 가볍게, 강하면 강하게 이어져요.",
