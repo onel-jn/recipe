@@ -132,7 +132,7 @@ export const POSTS: Post[] = [
     id: "southern-italy-pasta", category: "나라별 요리", image: "",
     title: "건면과 생면, 뭐가 다를까? 남부 이탈리아 파스타 이야기",
     intro: "파스타와 피자, 토마토소스는 대부분 남부 이탈리아에서 발전했습니다. 마트에서 늘 고민되는 건면과 생면의 차이도 함께 정리해 봤어요.",
-    recipes: ["gorgonzola-gnocchi"],
+    recipes: ["gorgonzola-gnocchi", "carbonara"],
     sections: [
       ["햇볕이 만든 요리",
         "남부는 따뜻하고 건조한 지중해성 기후입니다. 토마토와 올리브, 허브, 해산물이 풍부해서 재료를 살려 짧게 조리해요. 버터를 쓰는 북부와는 꽤 다릅니다.",
