@@ -424,7 +424,7 @@ export const POSTS: Post[] = [
   },
 
   {
-    id: "southern-italy-pasta", category: "나라별 요리", image: "",
+    id: "southern-italy-pasta", category: "나라별 요리", image: "images/carbonara.jpg",
     title: "건면과 생면, 뭐가 다를까? 남부 이탈리아 파스타 이야기",
     intro: "파스타와 피자, 토마토소스는 대부분 남부 이탈리아에서 발전했습니다. 마트에서 늘 고민되는 건면과 생면의 차이도 함께 정리해 봤어요.",
     recipes: ["gorgonzola-gnocchi", "carbonara"],
