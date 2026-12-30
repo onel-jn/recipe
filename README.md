@@ -10,6 +10,10 @@ npm run dev      # 고치면서 바로 보기
 npm run build    # dist 폴더에 배포용 파일 만들기
 ```
 
+## 배포
+
+`main`에 올리면 `.github/workflows/deploy.yml`이 자동으로 빌드해서 GitHub Pages에 올립니다. 저장소 Settings → Pages의 Source가 "GitHub Actions"여야 합니다.
+
 ## 무엇을 어디서 고치나
 
 | 하고 싶은 일 | 파일 |
