@@ -1,12 +1,12 @@
 @use "tokens" as *;
 
-// 아래 4칸 격자와 세로선이 이어지도록 같은 비율로 나눈다
+// 왼쪽 절반은 로고와 메뉴, 오른쪽 절반은 검색. 가운데 선이 아래 격자의 선과 이어진다
 .header {
   position: sticky;
   top: 0;
   z-index: 5;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: auto minmax(0, 1fr) 50%;
   height: var(--bar);
   background: var(--paper);
   border-bottom: $line;
@@ -14,16 +14,14 @@
   .logo {
     display: flex;
     align-items: center;
-    padding: 0 var(--pad);
-    border-right: $line;
+    padding: 0 clamp(22px, 2.8vw, 48px) 0 var(--pad);
     font: 400 27px/1 var(--serif);
     letter-spacing: -.03em;
   }
 
   nav {
     display: flex;
-    gap: clamp(18px, 2.4vw, 40px);
-    padding: 0 var(--pad);
+    gap: clamp(16px, 1.7vw, 28px);
     border-right: $line;
     a {
       display: flex;
@@ -36,18 +34,15 @@
   }
 
   .tools {
-    grid-column: 3 / -1;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    gap: 12px;
     padding: 0 calc(var(--pad) - 6px) 0 var(--pad);
   }
 
   form {
     position: relative;
     flex: 1;
-    max-width: 420px;
     svg { position: absolute; left: 14px; top: 12px; width: 18px; color: var(--soft); pointer-events: none; stroke-width: 1.6; }
   }
   input {
@@ -85,9 +80,8 @@
   @include mobile {
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: 60px 43px;
-    .logo { border: 0; font-size: 25px; padding-right: 16px; }
+    .logo { font-size: 25px; padding-right: 16px; }
     .tools { grid-area: 1 / 2; padding: 0 8px 0 0; gap: 4px; }
-    form { max-width: none; }
     nav {
       grid-area: 2 / 1 / 3 / -1;
       display: grid;
